@@ -1,13 +1,23 @@
 /* =========================================================
    STICKY HEADER
+   EN: Toggle compact header when scrolling (rAF for perf)
+   PL: Przełącz kompaktowy nagłówek przy scrollu (rAF dla wydajności)
    ========================================================= */
 (function () {
   const header = document.getElementById('main-header');
   if (!header) return;
 
+  let ticking = false;
   const onScroll = () => {
-    if (window.scrollY > 50) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
+    const run = () => {
+      if (window.scrollY > 50) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+      ticking = false;
+    };
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(run);
+    }
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -15,7 +25,9 @@
 })();
 
 /* =========================================================
-   BURGER / NAV (ARIA, inert, zamykanie po kliknięciu, poza, ESC)
+   BURGER / NAV
+   EN: ARIA, inert, close on click-out/ESC, simple focus trap
+   PL: ARIA, inert, zamykanie po kliknięciu poza/ESC, prosty focus trap
    ========================================================= */
 (function () {
   const burger = document.getElementById('burger');
@@ -54,23 +66,29 @@
   };
 
   const closeMenu = () => {
-    nav.classList.remove('active'); // CSS zrobi płynne zamknięcie
+    nav.classList.remove('active'); // CSS robi płynne zamknięcie
     burger.classList.remove('active');
     burger.setAttribute('aria-expanded', 'false');
     if (isMobile()) setInert(true);
-    burger.focus({ preventScroll: true });
+    if (lastFocus && document.contains(lastFocus)) {
+      lastFocus.focus({ preventScroll: true });
+    } else {
+      burger.focus({ preventScroll: true });
+    }
   };
 
   burger.addEventListener('click', () => {
     if (isOpen()) closeMenu(); else openMenu();
   });
 
+  // Zamknij po kliknięciu linku w menu
   nav.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       if (isOpen()) closeMenu();
     });
   });
 
+  // Klik poza nawigacją
   document.addEventListener('click', (e) => {
     if (!isOpen()) return;
     const clickInsideNav = nav.contains(e.target);
@@ -78,11 +96,12 @@
     if (!clickInsideNav && !clickBurger) closeMenu();
   });
 
+  // ESC
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen()) closeMenu();
   });
 
-  // trap prosty: TAB w obrębie menu
+  // Focus trap: TAB w obrębie menu (tylko mobile)
   document.addEventListener('keydown', (e) => {
     if (!isOpen() || !isMobile() || e.key !== 'Tab') return;
     const focusables = nav.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])');
@@ -98,6 +117,7 @@
     }
   });
 
+  // Desktop: nie trzymaj „otwartego” stanu i zsynchronizuj inert
   window.addEventListener('resize', () => {
     if (window.innerWidth > MOBILE_MAX && isOpen()) closeMenu();
     syncInert();
@@ -107,26 +127,26 @@
 })();
 
 /* =========================================================
-   SMOOTH SCROLL Z OFFSETEM POD STICKY HEADER
-   + flash wybranej karty w sekcji OFERTA
+   SMOOTH SCROLL + OFFSET + FLASH OFERTY
+   EN: Smooth anchor scroll with header offset; flash offer cards on arrival
+   PL: Płynne przewijanie z offsetem pod header; „mrugnięcie” kart oferty
    ========================================================= */
 (function () {
   const header = document.getElementById('main-header');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const getOffset = () => (header ? header.offsetHeight + 20 : 0);
 
   const smoothScrollTo = (targetEl) => {
     const y = targetEl.getBoundingClientRect().top + window.pageYOffset - getOffset();
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
-  // Funkcja do krótkiego, płynnego podświetlenia karty oferty (opacity)
+  // Krótkie podświetlenie karty oferty (animacja w CSS)
   const flashOfferCard = (id) => {
     if (!id || !id.startsWith('oferta-')) return;
     const card = document.getElementById(id);
     if (!card) return;
-
-    // restart animacji
-    card.classList.remove('flash');
+    card.classList.remove('flash'); // restart
     requestAnimationFrame(() => {
       card.classList.add('flash');
       setTimeout(() => card.classList.remove('flash'), 900);
@@ -147,10 +167,10 @@
     e.preventDefault();
     smoothScrollTo(target);
     history.pushState(null, '', hash);
-
     flashOfferCard(id);
   });
 
+  // Wejście na stronę z hashem
   window.addEventListener('load', () => {
     if (!location.hash) return;
     const id = location.hash.slice(1);
@@ -161,15 +181,28 @@
       flashOfferCard(id);
     }, 0);
   });
+
+  // Zmiana hasha przy wstecz/dalej
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.replace('#', '');
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target) {
+      smoothScrollTo(target);
+      flashOfferCard(id);
+    }
+  });
 })();
 
 /* =========================================================
    (USUNIĘTO) CENNIK → podświetlanie kafelka
-   — już nie podświetlamy pricing-card, flash jest tylko na karcie oferty
+   — flash jest tylko na karcie oferty
    ========================================================= */
 
 /* =========================================================
-   FORMULARZ KONTAKTOWY (walidacja a11y + pseudo-wysyłka)
+   FORMULARZ KONTAKTOWY
+   EN: a11y validation + pseudo send (to be replaced with backend)
+   PL: walidacja dostępności + pseudo-wysyłka (do podmiany na backend)
    ========================================================= */
 (function () {
   const form = document.getElementById('contactForm');
@@ -194,6 +227,7 @@
   };
 
   const setError = (input, elError, msg) => {
+    if (!input) return;
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     if (elError) elError.textContent = msg || '';
   };
@@ -201,14 +235,14 @@
   const validate = () => {
     let ok = true;
 
-    if (!fields.name.value.trim()) {
+    if (!fields.name?.value.trim()) {
       setError(fields.name, errors.name, 'Podaj imię.');
       ok = false;
     } else {
       setError(fields.name, errors.name, '');
     }
 
-    if (!fields.email.value.trim()) {
+    if (!fields.email?.value.trim()) {
       setError(fields.email, errors.email, 'Podaj adres e-mail.');
       ok = false;
     } else if (!fields.email.checkValidity()) {
@@ -218,7 +252,7 @@
       setError(fields.email, errors.email, '');
     }
 
-    if (!fields.message.value.trim()) {
+    if (!fields.message?.value.trim()) {
       setError(fields.message, errors.message, 'Napisz wiadomość.');
       ok = false;
     } else {
@@ -228,46 +262,53 @@
     return ok;
   };
 
-  const toggleBtn = () => { submitBtn.disabled = !consent.checked; };
+  const toggleBtn = () => {
+    if (!submitBtn) return;
+    submitBtn.disabled = consent ? !consent.checked : false;
+  };
   toggleBtn();
-  consent.addEventListener('change', toggleBtn);
+  consent?.addEventListener('change', toggleBtn);
 
   Object.values(fields).forEach(input => {
-    input.addEventListener('input', () => {
+    input?.addEventListener('input', () => {
       validate();
-      status.textContent = '';
-      status.classList.remove('error');
+      if (status) {
+        status.textContent = '';
+        status.classList.remove('error');
+      }
     });
   });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    status.classList.remove('error');
-    status.textContent = '';
+    status?.classList.remove('error');
+    if (status) status.textContent = '';
 
     const hp = form.querySelector('input[name="_hp"]');
     if (hp && hp.value) {
       form.reset();
       toggleBtn();
-      status.textContent = 'Dziękuję! Wiadomość została wysłana.';
+      if (status) status.textContent = 'Dziękuję! Wiadomość została wysłana.';
       return;
     }
 
     const ok = validate();
     if (!ok) {
-      status.textContent = 'Uzupełnij wymagane pola.';
-      status.classList.add('error');
+      if (status) {
+        status.textContent = 'Uzupełnij wymagane pola.';
+        status.classList.add('error');
+      }
       const firstInvalid = form.querySelector('[aria-invalid="true"]');
       if (firstInvalid) firstInvalid.focus();
       return;
     }
 
-    submitBtn.disabled = true;
+    if (submitBtn) submitBtn.disabled = true;
     setTimeout(() => {
-      status.textContent = 'Dziękuję! Wiadomość została wysłana. Odpiszę jak najszybciej.';
+      if (status) status.textContent = 'Dziękuję! Wiadomość została wysłana. Odpiszę jak najszybciej.';
       form.reset();
       toggleBtn();
-      submitBtn.disabled = false;
+      if (submitBtn) submitBtn.disabled = false;
     }, 400);
   });
 })();
@@ -281,36 +322,20 @@
 })();
 
 /* =========================================================
-   SKLEP – prosta lista produktów + koszyk w localStorage
+   SKLEP – lista produktów + koszyk (localStorage)
+   EN: Simple demo shop (no backend). Replace later with real checkout.
+   PL: Prosty sklep demo (bez backendu). Docelowo podmień na prawdziwy checkout.
    ========================================================= */
 
-// --- KONFIGURACJA PRODUKTÓW (podmień wg potrzeb) ---
+// --- KONFIGURACJA PRODUKTÓW (placeholdery do podmiany) ---
 const PRODUCTS = [
-  {
-    id: "ebook-osm",
-    title: "E-book: Ósmoklasista – powtórka",
-    price: 39,
-    image: "https://picsum.photos/seed/ebook-osm/1200/900",
-    desc: "Materiały i strategie pod egzamin ósmoklasisty."
-  },
-  {
-    id: "karty-czasy",
-    title: "Karty pracy: Czasy angielskie",
-    price: 29,
-    image: "https://picsum.photos/seed/karty-czasy/1200/900",
-    desc: "Przejrzyste ćwiczenia z odpowiedziami."
-  },
-  {
-    id: "pakiet-senso",
-    title: "Pakiet ćwiczeń – SensoGimnastyka",
-    price: 49,
-    image: "https://picsum.photos/seed/pakiet-senso/1200/900",
-    desc: "Gotowe zabawy wspierające koncentrację i pamięć."
-  }
+  { id: "ebook-osm",   title: "E-book: Ósmoklasista – powtórka", price: 39, image: "https://picsum.photos/seed/ebook-osm/1200/900",   desc: "Materiały i strategie pod egzamin ósmoklasisty." },
+  { id: "karty-czasy", title: "Karty pracy: Czasy angielskie",   price: 29, image: "https://picsum.photos/seed/karty-czasy/1200/900", desc: "Przejrzyste ćwiczenia z odpowiedziami." },
+  { id: "pakiet-senso",title: "Pakiet ćwiczeń – SensoGimnastyka",price: 49, image: "https://picsum.photos/seed/pakiet-senso/1200/900",desc: "Gotowe zabawy wspierające koncentrację i pamięć." }
 ];
 
 // --- POMOCNIKI ---
-const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $  = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 const money = (n) => (Math.round(n * 100) / 100).toLocaleString("pl-PL", { minimumFractionDigits: 0 });
 
@@ -320,7 +345,10 @@ const readCart = () => {
   try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
   catch { return []; }
 };
-const writeCart = (items) => localStorage.setItem(CART_KEY, JSON.stringify(items));
+const writeCart = (items) => {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(items)); }
+  catch { /* private mode/full storage – ignore */ }
+};
 
 // --- STAN ---
 let cart = readCart();
@@ -422,14 +450,14 @@ function renderCart() {
     `;
   }).join("");
 
-  // suma
+  // Suma
   const total = cart.reduce((s, i) => {
     const p = PRODUCTS.find(p => p.id === i.id);
     return s + (p ? p.price * i.qty : 0);
   }, 0);
   $("#cartTotal").textContent = money(total);
 
-  // obsługa zdarzeń w wierszach
+  // Zdarzenia w wierszach
   list.querySelectorAll(".cart-item").forEach(row => {
     const id = row.dataset.id;
     $(".qminus", row).addEventListener("click", () => setQty(id, (getQty(row) - 1)));
@@ -437,6 +465,11 @@ function renderCart() {
     $(".qval", row).addEventListener("input", (e) => {
       const v = parseInt(e.target.value.replace(/\D/g, "") || "1", 10);
       setQty(id, v);
+    });
+    // Zmiana ilości strzałkami ↑/↓
+    $(".qval", row).addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") { e.preventDefault(); setQty(id, getQty(row) + 1); }
+      if (e.key === "ArrowDown") { e.preventDefault(); setQty(id, getQty(row) - 1); }
     });
     $(".remove", row).addEventListener("click", () => removeFromCart(id));
   });
@@ -452,26 +485,61 @@ function updateBadge() {
   if (badge) badge.textContent = String(count);
 }
 
-// --- SZUFLADA KOSZYKA ---
+// --- SZUFLADA KOSZYKA (dialog) ---
 const cartDrawer = $("#cartDrawer");
 const cartOverlay = $("#cartOverlay");
 const cartBtn = $("#cartBtn");
 const cartClose = $("#cartClose");
 
+let lastFocusInPage = null;
+
+function getFocusables(root) {
+  return Array.from(root.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+    .filter(el => !el.hasAttribute('disabled') && !el.getAttribute('aria-hidden'));
+}
+
+function trapKeydown(e) {
+  if (e.key !== "Tab") return;
+  const focusables = getFocusables(cartDrawer);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function openCart() {
+  if (!cartDrawer || !cartOverlay) return;
+  lastFocusInPage = document.activeElement;
   cartDrawer.classList.add("active");
   cartOverlay.classList.add("active");
   cartOverlay.hidden = false;
   cartDrawer.setAttribute("aria-hidden", "false");
   cartBtn?.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = 'hidden'; // blokuj scroll tła
   cartDrawer.focus({ preventScroll: true });
+  document.addEventListener('keydown', trapKeydown);
 }
 function closeCart() {
+  if (!cartDrawer || !cartOverlay) return;
   cartDrawer.classList.remove("active");
   cartOverlay.classList.remove("active");
   cartDrawer.setAttribute("aria-hidden", "true");
   cartBtn?.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = ''; // przywróć scroll
   setTimeout(() => { cartOverlay.hidden = true; }, 280);
+  document.removeEventListener('keydown', trapKeydown);
+  // Przywróć fokus tam, gdzie był przed otwarciem
+  if (lastFocusInPage && document.contains(lastFocusInPage)) {
+    lastFocusInPage.focus({ preventScroll: true });
+  } else {
+    cartBtn?.focus({ preventScroll: true });
+  }
 }
 cartBtn?.addEventListener("click", openCart);
 cartClose?.addEventListener("click", closeCart);
@@ -481,20 +549,31 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCart(
 // --- CHECKOUT (mailto) ---
 $("#checkoutBtn")?.addEventListener("click", () => {
   if (!cart.length) return;
+
   const lines = cart.map(i => {
     const p = PRODUCTS.find(p => p.id === i.id);
-    return `${i.qty} × ${p?.title} — ${money((p?.price || 0) * i.qty)} zł`;
-  }).join("%0D%0A");
+    const title = p ? p.title : i.id;
+    const lineTotal = p ? p.price * i.qty : 0;
+    return `${i.qty} × ${title} — ${money(lineTotal)} zł`;
+  }).join("\n");
+
   const total = money(cart.reduce((s, i) => {
     const p = PRODUCTS.find(p => p.id === i.id);
     return s + (p ? p.price * i.qty : 0);
   }, 0));
 
-  const subject = encodeURIComponent("Zamówienie ze sklepu – Lingwistyczna Przygoda");
-  const body = `Dzień dobry,%0D%0A%0D%0AChcę zamówić:%0D%0A${lines}%0D%0A%0D%0ASuma: ${total} zł%0D%0A%0D%0AImię i nazwisko:%0D%0AAdres e-mail do wysyłki materiałów:%0D%0A%0D%0AZgoda na kontakt zgodnie z Polityką prywatności: TAK`;
-  const email = "kontakt@lingwistycznaprzygoda.pl";
+  const subject = "Zamówienie ze sklepu – Lingwistyczna Przygoda";
+  const bodyText =
+    `Dzień dobry,\n\n` +
+    `Chcę zamówić:\n${lines}\n\n` +
+    `Suma: ${total} zł\n\n` +
+    `Imię i nazwisko:\n` +
+    `Adres e-mail do wysyłki materiałów:\n\n` +
+    `Zgoda na kontakt zgodnie z Polityką prywatności: TAK`;
 
-  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  const email = "kontakt@lingwistycznaprzygoda.pl";
+  const href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+  window.location.href = href;
 });
 
 $("#clearBtn")?.addEventListener("click", clearCart);

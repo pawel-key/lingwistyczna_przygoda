@@ -1,26 +1,106 @@
 @charset "UTF-8";
-/* reset.scss */
-* {
-  margin: 0;
-  padding: 0;
+/* reset.scss
+   EN: Small, safe CSS reset for consistent defaults across browsers.
+   PL: Mały, bezpieczny reset CSS dla spójnych domyślnych styli przeglądarek.
+*/
+/* Box sizing
+   EN: Include pseudo-elements so layout is predictable.
+   PL: Obejmuje też pseudo-elementy dla przewidywalnego layoutu. */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+/* Remove default body margin
+   EN: Many browsers add margin to <body>.
+   PL: Wiele przeglądarek dodaje domyślny margines do <body>. */
 body {
+  margin: 0;
   font-family: "Helvetica Neue", sans-serif;
   line-height: 1.6;
   background-color: #fff;
-  color: #333;
+  color: #333; /* NOTE/INFO: Ustawienia w styles.scss mogą to nadpisać. */
+}
+
+/* Typography defaults
+   EN: Let headings and paragraphs start clean without extra spacing from user agents.
+   PL: Nagłówki/akapit bez dodatkowych marginesów narzuconych przez przeglądarki. */
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+/* Media elements
+   EN: Media should scale with their container and be block-level to avoid inline gaps.
+   PL: Media skalują się do kontenera i są blokowe, by uniknąć przerw inline. */
+img,
+video,
+canvas,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Forms inherit fonts/colors
+   EN: Inputs and buttons use the same typography as the document.
+   PL: Pola formularzy i przyciski dziedziczą typografię z dokumentu. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Buttons: remove default background in some UAs while keeping accessibility
+   PL: Usuwa domyślne tło w części przeglądarek, zachowując dostępność. */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Links
+   EN: Keep default underline but make it nicer; don’t force colors here.
+   PL: Zostaw podkreślenie (czytelność), ale popraw jego wygląd; bez wymuszania kolorów. */
+a {
+  -webkit-text-decoration-skip: ink;
+          text-decoration-skip-ink: auto;
+}
+
+/* Inputs: images don’t overflow in buttons or inputs with images/icons.
+   PL: Zapobiega „wyciekaniu” obrazków w przyciskach/polach. */
+button > img,
+input[type=image] {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* Accessibility: Respect user font scaling on iOS/Android.
+   PL: Szanuj skalowanie czcionek w iOS/Android. */
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 /* =========================================================
-   TOKENS / ZMIENNE
+   TOKENS / VARIABLES — Tokeny / Zmienne
+   EN: Design tokens (colors, fonts, sizes, breakpoints).
+   PL: Bazowe zmienne projektowe (kolory, fonty, breakpointy).
    ========================================================= */
 /* Header heights */
 /* Logo heights */
-/* Breakpointy */
+/* Breakpoints */
+/* ---------------------------------------------------------
+   UTIL FUNCTION — Funkcja użytkowa
+   EN: Clamp font size helper (rem + vw).
+   PL: Pomocnik do płynnych rozmiarów czcionki.
+   --------------------------------------------------------- */
 /* =========================================================
-   BAZA / GLOBAL
+   BASE / GLOBAL — Baza / Global
+   EN: Layout-safe defaults and accessibility helpers.
+   PL: Domyślne ustawienia i ułatwienia dostępności.
    ========================================================= */
 html {
   scroll-behavior: smooth;
@@ -38,12 +118,17 @@ body {
   color: #222;
 }
 
-img, video, canvas, svg {
+img,
+video,
+canvas,
+svg {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
+/* EN: Keyboard-only skip link; appears on focus.
+   PL: Link „Przejdź do treści”; widoczny przy fokusie z klawiatury. */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -59,13 +144,14 @@ img, video, canvas, svg {
   z-index: 10000;
 }
 
-/* Ujednolicony kontener */
+/* EN: Unified page container with safe-area paddings.
+   PL: Ujednolicony kontener z paddingami dla notcha. */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left));
   padding-right: max(16px, env(safe-area-inset-right));
-  min-width: 0; /* nie wypychaj layoutu na iOS */
+  min-width: 0; /* EN: Prevent iOS overflow push; PL: Nie wypychaj layoutu na iOS */
 }
 
 section {
@@ -79,13 +165,19 @@ section {
   color: #222;
 }
 
-/* Jedno miejsce na offset anchorów (sekcje + karty) */
-#o-mnie, #oferta, #cennik, #kontakt,
-.oferta-card, .pricing-card {
+/* EN: One place to manage anchor offsets for sticky header.
+   PL: Jedno miejsce zarządzania offsetem dla kotwic (sticky header). */
+#o-mnie,
+#oferta,
+#cennik,
+#kontakt,
+.oferta-card,
+.pricing-card {
   scroll-margin-top: 116px;
 }
 
-/* „Błysk” do highlightów */
+/* EN: Subtle flash animation for highlight.
+   PL: Delikatny „błysk” do podświetleń. */
 @keyframes targetFlash {
   0% {
     background-color: rgba(0, 112, 243, 0.06);
@@ -94,12 +186,15 @@ section {
     background-color: transparent;
   }
 }
-/* Preferencje: mniej ruchu */
+/* EN: Respect users who prefer reduced motion.
+   PL: Wsparcie dla preferencji „mniej animacji”. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -107,7 +202,9 @@ section {
   }
 }
 /* =========================================================
-   HEADER / NAV
+   HEADER / NAV — Nagłówek / Nawigacja
+   EN: Sticky header with mobile drawer menu.
+   PL: Przyklejony nagłówek z mobilnym panelem nawigacji.
    ========================================================= */
 #main-header {
   position: fixed;
@@ -119,9 +216,12 @@ section {
   transition: background-color 0.4s ease, box-shadow 0.4s ease, -webkit-backdrop-filter 0.4s ease;
   transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
   transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease;
-  /* Desktop: biały tekst w nagłówku */
-  /* CTA w nawigacji (desktop – „pigułka”) */
-  /* Burger */
+  /* EN: Desktop nav links are white over hero.
+     PL: Desktopowe linki na biało nad hero. */
+  /* EN: Primary CTA in navbar.
+     PL: Główny przycisk (CTA) w nawigacji. */
+  /* EN: Burger button.
+     PL: Przycisk „burger”. */
   /* ---------------- MOBILE PANEL ---------------- */
 }
 #main-header .container {
@@ -166,7 +266,7 @@ section {
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   background: #0070f3;
-  color: #fff; /* desktop: zawsze białe na niebieskim */
+  color: #fff; /* keep high contrast / zachowaj wysoki kontrast */
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
@@ -246,6 +346,8 @@ section {
     box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
     box-sizing: border-box;
     padding-inline: 16px;
+    /* EN: Smooth open/close with accessible visibility toggles.
+       PL: Płynne otwieranie/zamykanie z kontrolą widoczności. */
     overflow: hidden;
     max-height: 0;
     opacity: 0;
@@ -253,6 +355,8 @@ section {
     visibility: hidden;
     pointer-events: none;
     transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.35s;
+    /* EN: CTA behaves as a regular mobile item.
+       PL: CTA zachowuje się jak zwykły element w panelu mobilnym. */
   }
   #main-header nav ul {
     display: flex;
@@ -304,10 +408,12 @@ section {
 }
 
 /* =========================================================
-   HERO
+   HERO — Sekcja powitalna
+   EN: Full-viewport hero with overlay and CTA.
+   PL: Pełnoekranowe hero z przyciemnieniem i CTA.
    ========================================================= */
 #hero {
-  /* fallback + nowoczesne 100svh */
+  /* fallback + modern 100svh for mobile chrome UI */
   min-height: 100vh;
   min-height: 100svh;
   background: url("../images/hero.png") center/cover no-repeat;
@@ -353,7 +459,9 @@ section {
 }
 
 /* =========================================================
-   O MNIE
+   ABOUT — O mnie
+   EN: Split layout with image and copy.
+   PL: Układ dzielony — zdjęcie i opis.
    ========================================================= */
 .about-section {
   background: #f9f9f9;
@@ -407,7 +515,9 @@ section {
 }
 
 /* =========================================================
-   OFERTA
+   OFFER — Oferta
+   EN: Grid of offer cards with soft highlight.
+   PL: Siatka kart oferty z delikatnym podświetleniem.
    ========================================================= */
 .oferta-section {
   background: #fff;
@@ -437,7 +547,8 @@ section {
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  /* ---- PŁYNNY FLASH (opacity na pseudo-elementach) ---- */
+  /* EN: Smooth flash via pseudo elements (no jank).
+     PL: Płynny flash przez pseudo-elementy (bez szarpnięć). */
 }
 .oferta-section .oferta-card:hover {
   transform: translateY(-5px);
@@ -457,7 +568,7 @@ section {
   will-change: opacity;
 }
 .oferta-section .oferta-card::after {
-  inset: -2px; /* delikatny pierścień lekko poza kartę */
+  inset: -2px; /* subtle ring slightly outside / delikatny pierścień */
   border-radius: inherit;
   box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.25);
   transition: opacity 0.6s ease;
@@ -525,7 +636,9 @@ section {
 }
 
 /* =========================================================
-   CENNIK
+   PRICING — Cennik
+   EN: Simple cards grid for price points.
+   PL: Prosta siatka kart z cenami.
    ========================================================= */
 .pricing-section {
   background: #f9f9f9;
@@ -588,7 +701,9 @@ section {
 }
 
 /* =========================================================
-   KONTAKT
+   CONTACT — Kontakt
+   EN: Two-column contact section with robust mobile fixes.
+   PL: Dwukolumnowa sekcja kontaktu z poprawkami mobilnymi.
    ========================================================= */
 .contact-section {
   background: #fff;
@@ -601,7 +716,8 @@ section {
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  /* PATCH: bezpieczny padding i brak rozjazdu na wąskich ekranach */
+  /* PATCH (EN): Safe padding and prevent overflow on narrow screens.
+     PATCH (PL): Bezpieczny padding i brak rozjazdu na wąskich ekranach. */
   max-width: 100%;
   padding: clamp(1.25rem, 4vw, 2rem);
   text-align: left;
@@ -612,7 +728,8 @@ section {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
-  /* PATCH: dzieci gridu nie mogą rozszerzać kolumn */
+  /* EN: Prevent children from stretching columns.
+     PL: Dzieci siatki nie rozszerzają kolumn. */
 }
 .contact-section .contact-grid > * {
   min-width: 0;
@@ -623,7 +740,8 @@ section {
   }
 }
 .contact-section .contact-info {
-  /* PATCH: węższe etykiety na bardzo wąskich ekranach */
+  /* EN: Narrower labels on very small screens.
+     PL: Węższe etykiety na bardzo wąskich ekranach. */
 }
 .contact-section .contact-info h3 {
   font-size: 1.6rem;
@@ -665,7 +783,8 @@ section {
 .contact-section .contact-info .contact-list a {
   color: #0070f3;
   text-decoration: none;
-  /* PATCH: łamanie bardzo długich ciągów (e-mail/URL) */
+  /* EN: Break long strings (emails/URLs) gracefully.
+     PL: Łam długie ciągi znaków (e-mail/URL) bez psucia layoutu. */
   overflow-wrap: anywhere;
   word-break: break-word;
   white-space: normal;
@@ -715,13 +834,15 @@ section {
   flex-direction: column;
   gap: 0.4rem;
   margin-bottom: 1rem;
-  /* stany błędów */
+  /* EN: Error states with color and subtle glow.
+     PL: Stany błędów — kolor i delikatny „glow”. */
 }
 .contact-section .contact-form .form-field label {
   font-weight: 600;
   color: #333;
 }
-.contact-section .contact-form .form-field input, .contact-section .contact-form .form-field textarea {
+.contact-section .contact-form .form-field input,
+.contact-section .contact-form .form-field textarea {
   width: 100%;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -729,7 +850,8 @@ section {
   font-size: 1rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.contact-section .contact-form .form-field input:focus, .contact-section .contact-form .form-field textarea:focus {
+.contact-section .contact-form .form-field input:focus,
+.contact-section .contact-form .form-field textarea:focus {
   outline: none;
   border-color: #0070f3;
   box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.15);
@@ -794,7 +916,9 @@ section {
 }
 
 /* =========================================================
-   FOOTER
+   FOOTER — Stopka
+   EN: Three-column footer, responsive to single column.
+   PL: Trzykolumnowa stopka, responsywnie do jednej kolumny.
    ========================================================= */
 .site-footer {
   background: #f5f5f5;
@@ -854,7 +978,8 @@ section {
 .site-footer .footer-contact a {
   color: #0070f3;
   text-decoration: none;
-  /* PATCH: łamanie długich linków również w stopce */
+  /* EN: Break long links in footer too.
+     PL: Łamanie długich linków także w stopce. */
   overflow-wrap: anywhere;
   word-break: break-word;
   white-space: normal;
@@ -872,20 +997,26 @@ section {
 }
 
 /* =========================================================
-   MOBILE OVERFLOW FIXES
+   MOBILE OVERFLOW FIXES — Naprawy overflow na mobile
+   EN: Prevent sideways scroll and font auto-zoom issues.
+   PL: Zapobieganie przewijaniu w bok i auto-zoomowi fontów.
    ========================================================= */
-html, body {
+html,
+body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-/* dodatkowa kosmetyka na bardzo wąskich ekranach */
+/* EN: Extra breathing room on ultra-narrow devices.
+   PL: Dodatkowy oddech na bardzo wąskich ekranach. */
 @media (max-width: 360px) {
   #main-header .container {
     padding-left: 1rem;
@@ -893,7 +1024,9 @@ html, body {
   }
 }
 /* =========================================================
-   GLOBALNE PRZYCISKI I KARTY (używane też na podstronach)
+   GLOBAL BUTTONS & CARDS — Globalne przyciski i karty
+   EN: Reusable components across subpages.
+   PL: Wspólne komponenty używane na podstronach.
    ========================================================= */
 .btn {
   display: inline-block;
@@ -937,7 +1070,9 @@ html, body {
 }
 
 /* =========================================================
-   PODSTRONY OFERTY (course-*)
+   COURSE SUBPAGES — Podstrony ofert (course-*)
+   EN: Hero and content layout for offer detail pages.
+   PL: Hero i siatka treści dla podstron ofert.
    ========================================================= */
 /* HERO */
 .course-hero {
@@ -975,7 +1110,7 @@ html, body {
   flex-wrap: wrap;
 }
 
-/* TREŚĆ */
+/* CONTENT */
 .course-content {
   background: #fff;
 }
@@ -988,7 +1123,8 @@ html, body {
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
-  /* nic nie wypycha grida na mobile */
+  /* EN: Prevent overflow from long words/images.
+     PL: Zapobiegaj rozszerzaniu siatki przez długie treści. */
 }
 @media (max-width: 900px) {
   .course-content .course-grid {
@@ -999,9 +1135,11 @@ html, body {
   min-width: 0;
 }
 .course-content .course-main {
-  /* checklist */
+  /* EN: Checklist with checkmarks.
+     PL: Lista korzyści z „ptaszkami”. */
 }
-.course-content .course-main h2, .course-content .course-main h3 {
+.course-content .course-main h2,
+.course-content .course-main h3 {
   color: #222;
   margin-top: 0.25rem;
 }
@@ -1013,7 +1151,8 @@ html, body {
   font-size: 1.25rem;
   margin: 1.25rem 0 0.5rem;
 }
-.course-content .course-main p, .course-content .course-main li {
+.course-content .course-main p,
+.course-content .course-main li {
   color: #444;
   line-height: 1.65;
 }
@@ -1080,7 +1219,9 @@ html, body {
 }
 
 /* =========================================================
-   SKLEP
+   SHOP — Sklep
+   EN: Product grid + off-canvas cart (drawer).
+   PL: Siatka produktów + wysuwany koszyk.
    ========================================================= */
 .cart-btn {
   margin-left: 0.5rem;
@@ -1218,7 +1359,8 @@ html, body {
   border-radius: 10px;
 }
 
-/* Szuflada koszyka */
+/* EN: Cart drawer overlay.
+   PL: Tło dla wysuwanego koszyka. */
 .cart-overlay {
   position: fixed;
   inset: 0;
@@ -1234,6 +1376,8 @@ html, body {
   visibility: visible;
 }
 
+/* EN: Sliding cart drawer from the right.
+   PL: Wysuwana szuflada koszyka z prawej. */
 .cart-drawer {
   position: fixed;
   right: 0;
@@ -1359,7 +1503,9 @@ html, body {
 }
 
 /* =========================================================
-   POLITYKA PRYWATNOŚCI (bez spisu treści)
+   PRIVACY POLICY — Polityka prywatności
+   EN: Simple hero and single-column legal content.
+   PL: Prosty hero i jednokolumnowa treść prawnicza.
    ========================================================= */
 .legal-hero {
   background: url("../images/hero.png") center/cover no-repeat;
@@ -1412,11 +1558,13 @@ html, body {
   font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   color: #222;
 }
-.legal-content .legal-article p, .legal-content .legal-article li {
+.legal-content .legal-article p,
+.legal-content .legal-article li {
   color: #333;
   line-height: 1.7;
 }
-.legal-content .legal-article ul, .legal-content .legal-article ol {
+.legal-content .legal-article ul,
+.legal-content .legal-article ol {
   padding-left: 1.1rem;
 }
 .legal-content .legal-article a {

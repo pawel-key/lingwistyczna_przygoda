@@ -1,14 +1,84 @@
-/* reset.scss */
-* {
-  margin: 0;
-  padding: 0;
+/* reset.scss
+   EN: Small, safe CSS reset for consistent defaults across browsers.
+   PL: Mały, bezpieczny reset CSS dla spójnych domyślnych styli przeglądarek.
+*/
+
+/* Box sizing
+   EN: Include pseudo-elements so layout is predictable.
+   PL: Obejmuje też pseudo-elementy dla przewidywalnego layoutu. */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-
+/* Remove default body margin
+   EN: Many browsers add margin to <body>.
+   PL: Wiele przeglądarek dodaje domyślny margines do <body>. */
 body {
+  margin: 0;
   font-family: 'Helvetica Neue', sans-serif;
   line-height: 1.6;
   background-color: #fff;
-  color: #333;
+  color: #333; /* NOTE/INFO: Ustawienia w styles.scss mogą to nadpisać. */
+}
+
+/* Typography defaults
+   EN: Let headings and paragraphs start clean without extra spacing from user agents.
+   PL: Nagłówki/akapit bez dodatkowych marginesów narzuconych przez przeglądarki. */
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+/* Media elements
+   EN: Media should scale with their container and be block-level to avoid inline gaps.
+   PL: Media skalują się do kontenera i są blokowe, by uniknąć przerw inline. */
+img,
+video,
+canvas,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Forms inherit fonts/colors
+   EN: Inputs and buttons use the same typography as the document.
+   PL: Pola formularzy i przyciski dziedziczą typografię z dokumentu. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Buttons: remove default background in some UAs while keeping accessibility
+   PL: Usuwa domyślne tło w części przeglądarek, zachowując dostępność. */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Links
+   EN: Keep default underline but make it nicer; don’t force colors here.
+   PL: Zostaw podkreślenie (czytelność), ale popraw jego wygląd; bez wymuszania kolorów. */
+a {
+  text-decoration-skip-ink: auto;
+}
+
+/* Inputs: images don’t overflow in buttons or inputs with images/icons.
+   PL: Zapobiega „wyciekaniu” obrazków w przyciskach/polach. */
+button > img,
+input[type="image"] {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* Accessibility: Respect user font scaling on iOS/Android.
+   PL: Szanuj skalowanie czcionek w iOS/Android. */
+html {
+  -webkit-text-size-adjust: 100%;
 }

@@ -29,12 +29,12 @@
           <li><a href="index.html#cennik">Cennik</a></li>
           <li><a href="sklep.html" aria-current="page">Sklep</a></li>
           <li><a href="index.html#kontakt">Kontakt</a></li>
-          <li><a href="https://app.totedi.com/login" class="nav-cta" target="_blank" rel="noopener">Dziennik</a></li>
+          <li><a href="https://app.totedi.com/login" class="nav-cta" target="_blank" rel="noopener noreferrer">Dziennik</a></li>
         </ul>
       </nav>
 
       <!-- Przycisk koszyka -->
-      <button class="cart-btn" id="cartBtn" aria-label="Otwórz koszyk" aria-controls="cartDrawer" aria-expanded="false">
+      <button class="cart-btn" id="cartBtn" aria-label="Otwórz koszyk" aria-controls="cartDrawer" aria-expanded="false" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
         <span class="cart-count" id="cartCount" aria-live="polite">0</span>
       </button>
@@ -43,13 +43,17 @@
 
   <main id="shop" role="main">
     <!-- HERO SKLEPU -->
-    <section class="shop-hero">
-      <div class="container">
-        <h1>Sklep</h1>
-        <p class="lead">E-booki, karty pracy i gotowe pakiety ćwiczeń. Kupujesz – dostajesz link do pobrania na e-mail.</p>
-        <a href="#produkty" class="btn">Przejdź do produktów</a>
-      </div>
-    </section>
+<section class="course-hero" style="background-image:url('images/hero.png')">
+  <div class="course-hero__overlay"></div>
+  <div class="container course-hero__inner">
+    <h1>Sklep</h1>
+    <p class="lead">E-booki, karty pracy i gotowe pakiety ćwiczeń. Kupujesz – dostajesz link do pobrania na e-mail.</p>
+    <div class="hero-cta">
+      <a href="#produkty" class="btn">Przejdź do produktów</a>
+    </div>
+  </div>
+</section>
+
 
     <!-- LISTA PRODUKTÓW -->
     <section id="produkty" class="shop-section">
@@ -58,6 +62,10 @@
 
         <!-- Siatka wypełni JS na podstawie stałej PRODUCTS -->
         <div id="shopGrid" class="shop-grid" aria-live="polite"></div>
+
+        <noscript>
+          <p>Aby zobaczyć listę produktów, włącz JavaScript w przeglądarce.</p>
+        </noscript>
       </div>
     </section>
   </main>
@@ -67,9 +75,9 @@
   <aside id="cartDrawer" class="cart-drawer"
        role="dialog" aria-modal="true"
        aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
-  <header class="cart-header">
-    <h2 id="cartTitle">Koszyk</h2>
-      <button class="cart-close" id="cartClose" aria-label="Zamknij koszyk">×</button>
+    <header class="cart-header">
+      <h2 id="cartTitle">Koszyk</h2>
+      <button class="cart-close" id="cartClose" aria-label="Zamknij koszyk" type="button">×</button>
     </header>
 
     <div id="cartItems" class="cart-items" aria-live="polite"></div>
@@ -77,11 +85,11 @@
     <footer class="cart-footer">
       <div class="cart-summary">
         <span>Suma:</span>
-        <strong><span id="cartTotal">0</span> zł</strong>
+        <strong><span id="cartTotal" aria-live="polite">0</span> zł</strong>
       </div>
       <div class="cart-actions">
-        <button id="checkoutBtn" class="btn">Zamów przez e-mail</button>
-        <button id="clearBtn" class="btn btn-secondary">Wyczyść koszyk</button>
+        <button id="checkoutBtn" class="btn" type="button">Zamów przez e-mail</button>
+        <button id="clearBtn" class="btn btn-secondary" type="button">Wyczyść koszyk</button>
       </div>
       <p class="cart-note">Na razie zamówienia są składane przez wiadomość e-mail. Po kliknięciu otworzy się Twój klient poczty z podsumowaniem.</p>
     </footer>
@@ -110,9 +118,9 @@
 
         <div class="footer-contact">
           <p><strong>Kontakt</strong></p>
-          <p><a href="tel:+48518434928">+48 519 434 928</a></p>
+          <p><a href="tel:+48519434928">+48 519 434 928</a></p>
           <p><a href="mailto:lingwistyczna.przygoda@gmail.com">lingwistyczna.przygoda@gmail.com</a></p>
-          <p>Warszawa</p>
+          <p>Długa Kościelna</p>
         </div>
       </div>
 

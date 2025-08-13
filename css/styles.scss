@@ -1,7 +1,9 @@
 @import 'reset';
 
 /* =========================================================
-   TOKENS / ZMIENNE
+   TOKENS / VARIABLES — Tokeny / Zmienne
+   EN: Design tokens (colors, fonts, sizes, breakpoints).
+   PL: Bazowe zmienne projektowe (kolory, fonty, breakpointy).
    ========================================================= */
 $primary-color: #0070f3;
 $secondary-color: #f5f5f5;
@@ -13,45 +15,85 @@ $header-height-mobile: 72px;  // mobile (≤ $bp-md)
 
 /* Logo heights */
 $logo-height-mobile: 56px;    // mobile
-$logo-height-tiny: 48px;      // bardzo wąskie ekrany (np. iPhone SE)
+$logo-height-tiny: 48px;      // very narrow screens / bardzo wąskie ekrany
 
-/* Breakpointy */
+/* Breakpoints */
 $bp-sm: 600px;
 $bp-md: 768px;
 $bp-lg: 900px;
 $bp-xl: 1200px;
 
-@function clamp-rem($min, $vw, $max) { @return clamp(#{$min}rem, #{$vw}vw, #{$max}rem); }
+/* ---------------------------------------------------------
+   UTIL FUNCTION — Funkcja użytkowa
+   EN: Clamp font size helper (rem + vw).
+   PL: Pomocnik do płynnych rozmiarów czcionki.
+   --------------------------------------------------------- */
+@function clamp-rem($min, $vw, $max) {
+  @return clamp(#{$min}rem, #{$vw}vw, #{$max}rem);
+}
 
 /* =========================================================
-   BAZA / GLOBAL
+   BASE / GLOBAL — Baza / Global
+   EN: Layout-safe defaults and accessibility helpers.
+   PL: Domyślne ustawienia i ułatwienia dostępności.
    ========================================================= */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: $header-height + 20px; // desktop
+  scroll-padding-top: $header-height + 20px; // desktop offset for sticky header
 }
 @media (max-width: $bp-md) {
-  html { scroll-padding-top: $header-height-mobile + 20px; } // mobile
+  html {
+    scroll-padding-top: $header-height-mobile + 20px; // mobile offset
+  }
 }
-body { font-family: $font-main; background: #fff; color: #222; }
-img, video, canvas, svg { max-width: 100%; height: auto; display: block; }
 
+body {
+  font-family: $font-main;
+  background: #fff;
+  color: #222;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* EN: Keyboard-only skip link; appears on focus.
+   PL: Link „Przejdź do treści”; widoczny przy fokusie z klawiatury. */
 .skip-link {
-  position: absolute; left: -9999px; top: 0;
-  background: #000; color: #fff; padding: .5rem .75rem; border-radius: 6px;
-  &:focus { left: .75rem; top: .75rem; z-index: 10000; }
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #000;
+  color: #fff;
+  padding: .5rem .75rem;
+  border-radius: 6px;
+
+  &:focus {
+    left: .75rem;
+    top: .75rem;
+    z-index: 10000;
+  }
 }
 
-/* Ujednolicony kontener */
+/* EN: Unified page container with safe-area paddings.
+   PL: Ujednolicony kontener z paddingami dla notcha. */
 .container {
   max-width: $bp-xl;
   margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left));
   padding-right: max(16px, env(safe-area-inset-right));
-  min-width: 0; /* nie wypychaj layoutu na iOS */
+  min-width: 0; /* EN: Prevent iOS overflow push; PL: Nie wypychaj layoutu na iOS */
 }
 
-section { padding: 4rem 1rem; }
+section {
+  padding: 4rem 1rem;
+}
+
 .section-title {
   font-size: clamp-rem(1.8, 1.8, 2.5);
   text-align: center;
@@ -59,20 +101,38 @@ section { padding: 4rem 1rem; }
   color: #222;
 }
 
-/* Jedno miejsce na offset anchorów (sekcje + karty) */
-#o-mnie, #oferta, #cennik, #kontakt,
-.oferta-card, .pricing-card { scroll-margin-top: $header-height + 20px; }
-
-/* „Błysk” do highlightów */
-@keyframes targetFlash {
-  0%   { background-color: rgba($primary-color,.06); }
-  100% { background-color: transparent; }
+/* EN: One place to manage anchor offsets for sticky header.
+   PL: Jedno miejsce zarządzania offsetem dla kotwic (sticky header). */
+#o-mnie,
+#oferta,
+#cennik,
+#kontakt,
+.oferta-card,
+.pricing-card {
+  scroll-margin-top: $header-height + 20px;
 }
 
-/* Preferencje: mniej ruchu */
+/* EN: Subtle flash animation for highlight.
+   PL: Delikatny „błysk” do podświetleń. */
+@keyframes targetFlash {
+  0% {
+    background-color: rgba($primary-color, .06);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* EN: Respect users who prefer reduced motion.
+   PL: Wsparcie dla preferencji „mniej animacji”. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -81,90 +141,171 @@ section { padding: 4rem 1rem; }
 }
 
 /* =========================================================
-   HEADER / NAV
+   HEADER / NAV — Nagłówek / Nawigacja
+   EN: Sticky header with mobile drawer menu.
+   PL: Przyklejony nagłówek z mobilnym panelem nawigacji.
    ========================================================= */
 #main-header {
-  position: fixed; top: 0; left: 0; width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
   z-index: 999;
   background: transparent;
   transition: background-color .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
 
   .container {
     height: $header-height;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 1rem;
     padding-left: max(16px, env(safe-area-inset-left));
     padding-right: max(16px, env(safe-area-inset-right));
   }
 
-  .logo-link { height: 100%; display: flex; align-items: center; }
-  .logo-link .logo { height: 100%; object-fit: contain; max-height: calc(#{$header-height} - 16px); }
+  .logo-link {
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
 
-  /* Desktop: biały tekst w nagłówku */
+  .logo-link .logo {
+    height: 100%;
+    object-fit: contain;
+    max-height: calc(#{$header-height} - 16px);
+  }
+
+  /* EN: Desktop nav links are white over hero.
+     PL: Desktopowe linki na biało nad hero. */
   nav ul {
-    display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; align-items: center;
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+
     li a {
       color: #fff;
       text-decoration: none;
       font-weight: 500;
       transition: color .25s ease;
-      &:hover { color: $primary-color; }
+
+      &:hover {
+        color: $primary-color;
+      }
     }
   }
 
-  /* CTA w nawigacji (desktop – „pigułka”) */
+  /* EN: Primary CTA in navbar.
+     PL: Główny przycisk (CTA) w nawigacji. */
   nav a.nav-cta {
     display: inline-block;
     padding: .55rem .95rem;
     border-radius: 999px;
     background: $primary-color;
-    color: #fff; /* desktop: zawsze białe na niebieskim */
+    color: #fff; /* keep high contrast / zachowaj wysoki kontrast */
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
-    box-shadow: 0 8px 18px rgba(0,0,0,.08);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
     transition: background .2s ease, transform .08s ease, box-shadow .2s ease;
-    &:hover { background: darken($primary-color, 6%); }
-    &:active { transform: translateY(1px); }
-    &:focus-visible { outline: 3px solid rgba($primary-color,.35); outline-offset: 2px; }
+
+    &:hover {
+      background: darken($primary-color, 6%);
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($primary-color, .35);
+      outline-offset: 2px;
+    }
   }
 
   &.scrolled {
     background: #E4E0E1;
-    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
     backdrop-filter: saturate(160%) blur(8px);
-    nav a { color: #333; }
-    nav a.nav-cta { color: #fff; }
-    .burger span { background: #333; }
+
+    nav a {
+      color: #333;
+    }
+
+    nav a.nav-cta {
+      color: #fff;
+    }
+
+    .burger span {
+      background: #333;
+    }
   }
 
-  /* Burger */
+  /* EN: Burger button.
+     PL: Przycisk „burger”. */
   .burger {
-    width: 44px; height: 44px;
-    padding: 8px; border: 0; background: transparent; cursor: pointer;
-    display: none; flex-direction: column; gap: 5px;
-    span { width: 100%; height: 3px; background: #fff; transition: all .3s ease; display: block; }
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+
+    span {
+      width: 100%;
+      height: 3px;
+      background: #fff;
+      transition: all .3s ease;
+      display: block;
+    }
+
     &.active {
-      span:nth-child(1){ transform: rotate(45deg) translate(5px,5px); }
-      span:nth-child(2){ opacity: 0; }
-      span:nth-child(3){ transform: rotate(-45deg) translate(5px,-5px); }
+      span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      span:nth-child(2) {
+        opacity: 0;
+      }
+      span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
     }
   }
 
   /* ---------------- MOBILE PANEL ---------------- */
   @media (max-width: $bp-md) {
-    .container { height: $header-height-mobile; }
-    .burger   { display: flex; }
-    .logo-link .logo { height: auto; max-height: calc(#{$header-height-mobile} - 12px); }
+    .container {
+      height: $header-height-mobile;
+    }
+
+    .burger {
+      display: flex;
+    }
+
+    .logo-link .logo {
+      height: auto;
+      max-height: calc(#{$header-height-mobile} - 12px);
+    }
 
     nav {
-      position: absolute; top: 100%; left: 0; right: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
       background: #fff;
       border-top: 1px solid #ddd;
-      box-shadow: 0 12px 20px rgba(0,0,0,.08);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, .08);
       box-sizing: border-box;
       padding-inline: 16px;
 
+      /* EN: Smooth open/close with accessible visibility toggles.
+         PL: Płynne otwieranie/zamykanie z kontrolą widoczności. */
       overflow: hidden;
       max-height: 0;
       opacity: 0;
@@ -178,11 +319,17 @@ section { padding: 4rem 1rem; }
         visibility 0s linear .35s;
 
       ul {
-        display: flex; flex-direction: column; gap: 0;
-        margin: 0; padding: 8px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        padding: 8px 0;
         list-style: none;
       }
-      ul li + li { border-top: 1px solid #f5f5f5; }
+
+      ul li + li {
+        border-top: 1px solid #f5f5f5;
+      }
 
       ul li a,
       &.active ul li a {
@@ -193,8 +340,13 @@ section { padding: 4rem 1rem; }
         border-radius: 8px;
         transition: background .2s ease;
       }
-      ul li a:hover { background: #f6f6f7; }
 
+      ul li a:hover {
+        background: #f6f6f7;
+      }
+
+      /* EN: CTA behaves as a regular mobile item.
+         PL: CTA zachowuje się jak zwykły element w panelu mobilnym. */
       a.nav-cta {
         background: transparent;
         color: #333 !important;
@@ -219,95 +371,181 @@ section { padding: 4rem 1rem; }
     }
 
     @media (max-width: 360px) {
-      .container { height: 60px; }
-      .logo-link .logo { height: $logo-height-tiny; max-height: $logo-height-tiny; }
+      .container {
+        height: 60px;
+      }
+
+      .logo-link .logo {
+        height: $logo-height-tiny;
+        max-height: $logo-height-tiny;
+      }
     }
   }
 }
 
 /* =========================================================
-   HERO
+   HERO — Sekcja powitalna
+   EN: Full-viewport hero with overlay and CTA.
+   PL: Pełnoekranowe hero z przyciemnieniem i CTA.
    ========================================================= */
 #hero {
-  /* fallback + nowoczesne 100svh */
+  /* fallback + modern 100svh for mobile chrome UI */
   min-height: 100vh;
   min-height: 100svh;
   background: url("../images/hero.png") center / cover no-repeat;
-  position: relative; color: #fff;
+  position: relative;
+  color: #fff;
 
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  &::before { content: ""; position: absolute; inset: 0; background-color: rgba(0,0,0,.4); z-index: 1; }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, .4);
+    z-index: 1;
+  }
 
   .hero-inner {
-    position: relative; z-index: 2; text-align: center; max-width: 800px;
-    h1 { font-size: clamp-rem(2.2, 3, 3); margin: 0 0 1rem; }
-    p  { font-size: 1.125rem; margin: 0 0 2rem; }
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+
+    h1 {
+      font-size: clamp-rem(2.2, 3, 3);
+      margin: 0 0 1rem;
+    }
+
+    p {
+      font-size: 1.125rem;
+      margin: 0 0 2rem;
+    }
+
     .cta-button {
-      background: $primary-color; color: #fff;
-      padding: .8rem 1.5rem; border-radius: 10px; font-weight: 700; display: inline-block;
-      text-decoration: none; transition: background-color .3s ease;
-      &:hover { background-color: darken($primary-color, 10%); }
+      background: $primary-color;
+      color: #fff;
+      padding: .8rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      display: inline-block;
+      text-decoration: none;
+      transition: background-color .3s ease;
+
+      &:hover {
+        background-color: darken($primary-color, 10%);
+      }
     }
   }
 }
 
 /* =========================================================
-   O MNIE
+   ABOUT — O mnie
+   EN: Split layout with image and copy.
+   PL: Układ dzielony — zdjęcie i opis.
    ========================================================= */
 .about-section {
   background: #f9f9f9;
 
-  .container { display: block; text-align: left; }
+  .container {
+    display: block;
+    text-align: left;
+  }
 
   .about-wrapper {
-    display: flex; align-items: center; gap: 4rem;
-    max-width: $bp-xl; margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    max-width: $bp-xl;
+    margin: 0 auto;
 
     @media (max-width: $bp-md) {
-      flex-direction: column; text-align: left;
+      flex-direction: column;
+      text-align: left;
     }
   }
 
   .about-image {
     flex: 1;
-    img { width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+    }
   }
 
   .about-text {
     flex: 1;
-    p { font-size: 1.125rem; line-height: 1.6; margin-bottom: 1.2rem; color: #444; }
+
+    p {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+      color: #444;
+    }
+
     .cta-button {
-      background: $primary-color; color: #fff; padding: .8rem 1.5rem; border-radius: 10px;
-      text-decoration: none; font-weight: 700; display: inline-block; transition: background-color .3s ease;
-      &:hover { background: darken($primary-color, 10%); }
+      background: $primary-color;
+      color: #fff;
+      padding: .8rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: background-color .3s ease;
+
+      &:hover {
+        background: darken($primary-color, 10%);
+      }
     }
   }
 }
 
 /* =========================================================
-   OFERTA
+   OFFER — Oferta
+   EN: Grid of offer cards with soft highlight.
+   PL: Siatka kart oferty z delikatnym podświetleniem.
    ========================================================= */
 .oferta-section {
   background: #fff;
 
-  .container { display: block; text-align: center; }
+  .container {
+    display: block;
+    text-align: center;
+  }
 
   .oferta-grid {
-    max-width: $bp-xl; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;
-    @media (max-width: $bp-md) { grid-template-columns: 1fr; }
+    max-width: $bp-xl;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    @media (max-width: $bp-md) {
+      grid-template-columns: 1fr;
+    }
   }
 
   .oferta-card {
-    position: relative; background: #f9f9f9; border-radius: 10px; overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0,0,0,.05);
-    display: flex; flex-direction: column;
+    position: relative;
+    background: #f9f9f9;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .05);
+    display: flex;
+    flex-direction: column;
     transition: transform .3s ease, box-shadow .3s ease;
 
-    &:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,.1); }
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .1);
+    }
 
-    /* ---- PŁYNNY FLASH (opacity na pseudo-elementach) ---- */
+    /* EN: Smooth flash via pseudo elements (no jank).
+       PL: Płynny flash przez pseudo-elementy (bez szarpnięć). */
     &::before,
     &::after {
       content: "";
@@ -317,170 +555,351 @@ section { padding: 4rem 1rem; }
       pointer-events: none;
       opacity: 0;
     }
+
     &::before {
       background: rgba($primary-color, .08);
       transition: opacity .45s ease;
       will-change: opacity;
     }
+
     &::after {
-      inset: -2px; /* delikatny pierścień lekko poza kartę */
+      inset: -2px; /* subtle ring slightly outside / delikatny pierścień */
       border-radius: inherit;
       box-shadow: 0 0 0 3px rgba($primary-color, .25);
       transition: opacity .6s ease;
       will-change: opacity;
     }
+
     &.flash::before,
-    &.flash::after { opacity: 1; }
+    &.flash::after {
+      opacity: 1;
+    }
 
     .card-image {
       position: relative;
-      img { width: 100%; height: auto; }
+
+      img {
+        width: 100%;
+        height: auto;
+      }
 
       .card-action {
-        position: absolute; right: 14px; bottom: 14px;
-        width: 56px; height: 56px; border-radius: 999px;
-        background: rgba(255,255,255,.8); backdrop-filter: blur(4px);
-        color: $primary-color; box-shadow: 0 10px 24px rgba(0,0,0,.12);
-        display: grid; place-items: center; text-decoration: none;
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        width: 56px;
+        height: 56px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .8);
+        backdrop-filter: blur(4px);
+        color: $primary-color;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .12);
+        display: grid;
+        place-items: center;
+        text-decoration: none;
         transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
 
-        svg { width: 28px; height: 28px; display: block; }
-        &:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 14px 28px rgba(0,0,0,.14); }
-        &:focus-visible { outline: 3px solid rgba($primary-color,.35); outline-offset: 3px; }
+        svg {
+          width: 28px;
+          height: 28px;
+          display: block;
+        }
+
+        &:hover {
+          transform: translateY(-2px);
+          background: #fff;
+          box-shadow: 0 14px 28px rgba(0, 0, 0, .14);
+        }
+
+        &:focus-visible {
+          outline: 3px solid rgba($primary-color, .35);
+          outline-offset: 3px;
+        }
       }
     }
 
     .card-content {
-      padding: 1.5rem; text-align: left;
-      h3 { font-size: 1.5rem; margin: 0 0 .5rem; color: $primary-color; }
-      .lead { font-weight: 600; margin: 0 0 1rem; color: #444; }
-      p { font-size: 1rem; line-height: 1.6; color: #333; }
+      padding: 1.5rem;
+      text-align: left;
+
+      h3 {
+        font-size: 1.5rem;
+        margin: 0 0 .5rem;
+        color: $primary-color;
+      }
+
+      .lead {
+        font-weight: 600;
+        margin: 0 0 1rem;
+        color: #444;
+      }
+
+      p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #333;
+      }
     }
   }
 }
 
 /* =========================================================
-   CENNIK
+   PRICING — Cennik
+   EN: Simple cards grid for price points.
+   PL: Prosta siatka kart z cenami.
    ========================================================= */
 .pricing-section {
   background: #f9f9f9;
 
-  .container { display: block; text-align: center; }
+  .container {
+    display: block;
+    text-align: center;
+  }
 
   .pricing-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;
-    max-width: $bp-xl; margin: 0 auto;
-    @media (max-width: $bp-md) { grid-template-columns: 1fr; }
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: $bp-xl;
+    margin: 0 auto;
+
+    @media (max-width: $bp-md) {
+      grid-template-columns: 1fr;
+    }
   }
 
   .pricing-card {
-    display: block; text-decoration: none; color: inherit;
-    background: #fff; border-radius: 10px; padding: 2rem;
-    box-shadow: 0 4px 16px rgba(0,0,0,.05);
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
     transition: transform .3s ease, box-shadow .3s ease;
     text-align: left;
 
-    &:hover { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
+    }
 
-    h3 { font-size: 1.25rem; margin: 0 0 1rem; color: #333; }
+    h3 {
+      font-size: 1.25rem;
+      margin: 0 0 1rem;
+      color: #333;
+    }
 
     .pricing-info {
-      display: flex; justify-content: space-between; align-items: center; margin: 0 0 .5rem;
-      .time  { font-weight: 500; color: #666; }
-      .price { font-size: 1.25rem; font-weight: 700; color: $primary-color; }
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 .5rem;
+
+      .time {
+        font-weight: 500;
+        color: #666;
+      }
+
+      .price {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $primary-color;
+      }
     }
-    .pricing-instalments { font-size: .9rem; color: #777; margin-top: .5rem; }
+
+    .pricing-instalments {
+      font-size: .9rem;
+      color: #777;
+      margin-top: .5rem;
+    }
   }
 }
 
 /* =========================================================
-   KONTAKT
+   CONTACT — Kontakt
+   EN: Two-column contact section with robust mobile fixes.
+   PL: Dwukolumnowa sekcja kontaktu z poprawkami mobilnymi.
    ========================================================= */
 .contact-section {
   background: #fff;
 
-  .container { display: block; text-align: center; }
+  .container {
+    display: block;
+    text-align: center;
+  }
 
   .card {
-    background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.06);
-    /* PATCH: bezpieczny padding i brak rozjazdu na wąskich ekranach */
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+
+    /* PATCH (EN): Safe padding and prevent overflow on narrow screens.
+       PATCH (PL): Bezpieczny padding i brak rozjazdu na wąskich ekranach. */
     max-width: 100%;
     padding: clamp(1.25rem, 4vw, 2rem);
     text-align: left;
   }
 
   .contact-grid {
-    max-width: $bp-xl; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-    /* PATCH: dzieci gridu nie mogą rozszerzać kolumn */
-    > * { min-width: 0; }
-    @media (max-width: $bp-lg) { grid-template-columns: 1fr; }
+    max-width: $bp-xl;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+
+    /* EN: Prevent children from stretching columns.
+       PL: Dzieci siatki nie rozszerzają kolumn. */
+    > * {
+      min-width: 0;
+    }
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+    }
   }
 
   .contact-info {
-    h3 { font-size: 1.6rem; margin: 0 0 .6rem; }
-    .lead { color: #555; margin: 0 0 1.2rem; }
+    h3 {
+      font-size: 1.6rem;
+      margin: 0 0 .6rem;
+    }
+
+    .lead {
+      color: #555;
+      margin: 0 0 1.2rem;
+    }
 
     .contact-list {
-      list-style: none; padding: 0; margin: 0 0 1.2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.2rem;
 
-      li { display: flex; align-items: center; gap: .75rem; margin: 0 0 .6rem; }
+      li {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin: 0 0 .6rem;
+      }
 
       .icon {
-        display: inline-flex; width: 22px; height: 22px; color: $primary-color; flex: 0 0 22px;
-        svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 2; }
+        display: inline-flex;
+        width: 22px;
+        height: 22px;
+        color: $primary-color;
+        flex: 0 0 22px;
+
+        svg {
+          width: 100%;
+          height: 100%;
+          stroke: currentColor;
+          fill: none;
+          stroke-width: 2;
+        }
       }
-      .label { color: #666; min-width: 95px; }
+
+      .label {
+        color: #666;
+        min-width: 95px;
+      }
 
       a {
-        color: $primary-color; text-decoration: none;
-        &:hover { text-decoration: underline; }
-        /* PATCH: łamanie bardzo długich ciągów (e-mail/URL) */
+        color: $primary-color;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+
+        /* EN: Break long strings (emails/URLs) gracefully.
+           PL: Łam długie ciągi znaków (e-mail/URL) bez psucia layoutu. */
         overflow-wrap: anywhere;
         word-break: break-word;
         white-space: normal;
       }
     }
 
-    /* PATCH: węższe etykiety na bardzo wąskich ekranach */
+    /* EN: Narrower labels on very small screens.
+       PL: Węższe etykiety na bardzo wąskich ekranach. */
     @media (max-width: $bp-sm) {
-      .label { min-width: 84px; }
+      .label {
+        min-width: 84px;
+      }
     }
 
     .socials {
-      display: flex; gap: 1rem; flex-wrap: wrap;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+
       a {
-        display: inline-block; padding: .5rem .9rem; border-radius: 999px;
-        background: #f4f4f4; text-decoration: none; color: #333; font-weight: 500;
+        display: inline-block;
+        padding: .5rem .9rem;
+        border-radius: 999px;
+        background: #f4f4f4;
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
         transition: background .2s ease;
-        &:hover { background: #eaeaea; }
+
+        &:hover {
+          background: #eaeaea;
+        }
       }
     }
   }
 
   .contact-form {
-    form { width: 100%; max-width: 100%; }
+    form {
+      width: 100%;
+      max-width: 100%;
+    }
 
     .form-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-      @media (max-width: $bp-sm) { grid-template-columns: 1fr; }
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+
+      @media (max-width: $bp-sm) {
+        grid-template-columns: 1fr;
+      }
     }
 
     .form-field {
-      display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem;
-      label { font-weight: 600; color: #333; }
-      input, textarea {
-        width: 100%; border: 1px solid #ddd; border-radius: 8px; padding: .9rem 1rem; font-size: 1rem;
-        transition: border-color .2s ease, box-shadow .2s ease;
-        &:focus { outline: none; border-color: $primary-color; box-shadow: 0 0 0 3px rgba($primary-color,.15); }
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      margin-bottom: 1rem;
+
+      label {
+        font-weight: 600;
+        color: #333;
       }
 
-      /* stany błędów */
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: .9rem 1rem;
+        font-size: 1rem;
+        transition: border-color .2s ease, box-shadow .2s ease;
+
+        &:focus {
+          outline: none;
+          border-color: $primary-color;
+          box-shadow: 0 0 0 3px rgba($primary-color, .15);
+        }
+      }
+
+      /* EN: Error states with color and subtle glow.
+         PL: Stany błędów — kolor i delikatny „glow”. */
       input[aria-invalid="true"],
       textarea[aria-invalid="true"] {
         border-color: #d93025;
-        box-shadow: 0 0 0 3px rgba(217,48,37,.15);
+        box-shadow: 0 0 0 3px rgba(217, 48, 37, .15);
       }
+
       .input-error {
         min-height: 1.1em;
         font-size: .9rem;
@@ -489,56 +908,148 @@ section { padding: 4rem 1rem; }
     }
 
     .consent {
-      display: flex; align-items: flex-start; gap: .6rem; font-size: .95rem; color: #444; margin: .5rem 0 1rem;
-      a { color: $primary-color; text-decoration: none; &:hover { text-decoration: underline; } }
-      input { margin-top: .2rem; }
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .95rem;
+      color: #444;
+      margin: .5rem 0 1rem;
+
+      a {
+        color: $primary-color;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      input {
+        margin-top: .2rem;
+      }
     }
 
     .btn {
-      display: inline-block; background: $primary-color; color: #fff; font-weight: 700;
-      border: 0; border-radius: 10px; padding: .9rem 1.4rem; cursor: pointer;
+      display: inline-block;
+      background: $primary-color;
+      color: #fff;
+      font-weight: 700;
+      border: 0;
+      border-radius: 10px;
+      padding: .9rem 1.4rem;
+      cursor: pointer;
       transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
-      box-shadow: 0 8px 18px rgba(0,0,0,.08);
-      &:hover { background: darken($primary-color, 5%); }
-      &:active { transform: translateY(1px); }
-      &:disabled { opacity: .6; cursor: not-allowed; }
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+
+      &:hover {
+        background: darken($primary-color, 5%);
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+
+      &:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+      }
     }
 
-    .form-status { margin-top: .8rem; font-size: .95rem; color: #2c7a3f; }
-    .form-status.error { color: #d93025; }
+    .form-status {
+      margin-top: .8rem;
+      font-size: .95rem;
+      color: #2c7a3f;
+    }
+
+    .form-status.error {
+      color: #d93025;
+    }
   }
 }
 
 /* =========================================================
-   FOOTER
+   FOOTER — Stopka
+   EN: Three-column footer, responsive to single column.
+   PL: Trzykolumnowa stopka, responsywnie do jednej kolumny.
    ========================================================= */
 .site-footer {
-  background: $secondary-color; border-top: 1px solid #e6e6e6; color: #333;
+  background: $secondary-color;
+  border-top: 1px solid #e6e6e6;
+  color: #333;
 
-  .container { display: block; padding: 2rem 1rem; }
+  .container {
+    display: block;
+    padding: 2rem 1rem;
+  }
 
   .footer-top {
-    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2rem; align-items: start;
-    max-width: $bp-xl; margin: 0 auto;
-    @media (max-width: $bp-lg) { grid-template-columns: 1fr; text-align: center; }
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    max-width: $bp-xl;
+    margin: 0 auto;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
   }
 
   .footer-brand {
-    .footer-logo { height: 36px; display: block; }
-    .tagline { margin-top: .75rem; color: #555; line-height: 1.5; }
-    @media (max-width: $bp-lg) { .footer-logo-wrap { display: inline-block; } }
+    .footer-logo {
+      height: 36px;
+      display: block;
+    }
+
+    .tagline {
+      margin-top: .75rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    @media (max-width: $bp-lg) {
+      .footer-logo-wrap {
+        display: inline-block;
+      }
+    }
   }
 
   .footer-nav {
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
-    a { text-decoration: none; color: #333; transition: color .2s ease; &:hover { color: $primary-color; } }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: .5rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: #333;
+      transition: color .2s ease;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
   }
 
   .footer-contact {
-    p { margin: 0 0 .4rem; }
+    p {
+      margin: 0 0 .4rem;
+    }
+
     a {
-      color: $primary-color; text-decoration: none; &:hover { text-decoration: underline; }
-      /* PATCH: łamanie długich linków również w stopce */
+      color: $primary-color;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      /* EN: Break long links in footer too.
+         PL: Łamanie długich linków także w stopce. */
       overflow-wrap: anywhere;
       word-break: break-word;
       white-space: normal;
@@ -546,30 +1057,47 @@ section { padding: 4rem 1rem; }
   }
 
   .footer-bottom {
-    border-top: 1px solid #e6e6e6; margin-top: 2rem; padding-top: 1rem;
-    text-align: center; font-size: .9rem; color: #555;
+    border-top: 1px solid #e6e6e6;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    text-align: center;
+    font-size: .9rem;
+    color: #555;
   }
 }
 
 /* =========================================================
-   MOBILE OVERFLOW FIXES
+   MOBILE OVERFLOW FIXES — Naprawy overflow na mobile
+   EN: Prevent sideways scroll and font auto-zoom issues.
+   PL: Zapobieganie przewijaniu w bok i auto-zoomowi fontów.
    ========================================================= */
-html, body {
+html,
+body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-/* dodatkowa kosmetyka na bardzo wąskich ekranach */
+/* EN: Extra breathing room on ultra-narrow devices.
+   PL: Dodatkowy oddech na bardzo wąskich ekranach. */
 @media (max-width: 360px) {
-  #main-header .container { padding-left: 1rem; padding-right: 1rem; }
+  #main-header .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
 /* =========================================================
-   GLOBALNE PRZYCISKI I KARTY (używane też na podstronach)
+   GLOBAL BUTTONS & CARDS — Globalne przyciski i karty
+   EN: Reusable components across subpages.
+   PL: Wspólne komponenty używane na podstronach.
    ========================================================= */
 .btn {
   display: inline-block;
@@ -582,28 +1110,44 @@ html, body {
   cursor: pointer;
   text-decoration: none;
   transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
-  box-shadow: 0 8px 18px rgba(0,0,0,.08);
-  &:hover { background: darken($primary-color, 5%); }
-  &:active { transform: translateY(1px); }
-  &:disabled { opacity: .6; cursor: not-allowed; }
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+
+  &:hover {
+    background: darken($primary-color, 5%);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
 }
+
 .btn.btn-secondary {
   background: #fff;
   color: $primary-color;
-  border: 1px solid rgba(0,0,0,.08);
-  box-shadow: 0 6px 14px rgba(0,0,0,.06);
-  &:hover { background: #f7f9ff; }
+  border: 1px solid rgba(0, 0, 0, .08);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .06);
+
+  &:hover {
+    background: #f7f9ff;
+  }
 }
 
 .card {
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
   padding: clamp(1.25rem, 4vw, 2rem);
 }
 
 /* =========================================================
-   PODSTRONY OFERTY (course-*)
+   COURSE SUBPAGES — Podstrony ofert (course-*)
+   EN: Hero and content layout for offer detail pages.
+   PL: Hero i siatka treści dla podstron ofert.
    ========================================================= */
 
 /* HERO */
@@ -617,45 +1161,106 @@ html, body {
   text-align: center;
 
   .course-hero__overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.35));
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .35));
   }
+
   .course-hero__inner {
-    position: relative; z-index: 1; max-width: 900px;
-    h1 { font-size: clamp-rem(2.0, 3.2, 3); margin: 0 0 .75rem; }
-    .lead { font-size: 1.125rem; opacity: .98; }
-    .hero-cta { margin-top: 1.25rem; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+
+    h1 {
+      font-size: clamp-rem(2.0, 3.2, 3);
+      margin: 0 0 .75rem;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      opacity: .98;
+    }
+
+    .hero-cta {
+      margin-top: 1.25rem;
+      display: flex;
+      gap: .75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
   }
 }
 
-/* TREŚĆ */
+/* CONTENT */
 .course-content {
   background: #fff;
-  .container { display: block; }
+
+  .container {
+    display: block;
+  }
+
   .course-grid {
     display: grid;
     grid-template-columns: 1.5fr .9fr;
     gap: 2rem;
     max-width: $bp-xl;
     margin: 0 auto;
-    @media (max-width: $bp-lg) { grid-template-columns: 1fr; }
-    > * { min-width: 0; } /* nic nie wypycha grida na mobile */
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+    }
+
+    /* EN: Prevent overflow from long words/images.
+       PL: Zapobiegaj rozszerzaniu siatki przez długie treści. */
+    > * {
+      min-width: 0;
+    }
   }
 
   .course-main {
-    h2, h3 { color: #222; margin-top: .25rem; }
-    h2 { font-size: 1.6rem; margin-bottom: .75rem; }
-    h3 { font-size: 1.25rem; margin: 1.25rem 0 .5rem; }
-    p, li { color: #444; line-height: 1.65; }
-    ol { padding-left: 1.25rem; }
-    /* checklist */
+    h2,
+    h3 {
+      color: #222;
+      margin-top: .25rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: .75rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin: 1.25rem 0 .5rem;
+    }
+
+    p,
+    li {
+      color: #444;
+      line-height: 1.65;
+    }
+
+    ol {
+      padding-left: 1.25rem;
+    }
+
+    /* EN: Checklist with checkmarks.
+       PL: Lista korzyści z „ptaszkami”. */
     .checklist {
-      list-style: none; padding: 0; margin: .5rem 0 0;
+      list-style: none;
+      padding: 0;
+      margin: .5rem 0 0;
+
       li {
-        position: relative; padding-left: 1.75rem; margin: .4rem 0;
+        position: relative;
+        padding-left: 1.75rem;
+        margin: .4rem 0;
+
         &::before {
           content: "✓";
-          position: absolute; left: 0; top: 0.1rem;
+          position: absolute;
+          left: 0;
+          top: 0.1rem;
           font-weight: 800;
           color: $primary-color;
         }
@@ -665,145 +1270,426 @@ html, body {
 
   .course-side {
     position: relative;
+
     @media (min-width: $bp-lg) {
       position: sticky;
       top: calc(#{$header-height} + 16px);
       align-self: start;
     }
-    h3 { margin-top: 0; }
-    .meta {
-      list-style: none; padding: 0; margin: .5rem 0 1rem;
-      li { margin: .4rem 0; color: #444; }
-      strong { color: #222; }
+
+    h3 {
+      margin-top: 0;
     }
-    .side-cta { display: grid; gap: .5rem; }
+
+    .meta {
+      list-style: none;
+      padding: 0;
+      margin: .5rem 0 1rem;
+
+      li {
+        margin: .4rem 0;
+        color: #444;
+      }
+
+      strong {
+        color: #222;
+      }
+    }
+
+    .side-cta {
+      display: grid;
+      gap: .5rem;
+    }
   }
 
   .back-link {
-    margin-top: 2rem; text-align: center;
-    a { color: $primary-color; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    margin-top: 2rem;
+    text-align: center;
+
+    a {
+      color: $primary-color;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
   }
 }
 
 /* =========================================================
-   SKLEP
+   SHOP — Sklep
+   EN: Product grid + off-canvas cart (drawer).
+   PL: Siatka produktów + wysuwany koszyk.
    ========================================================= */
 .cart-btn {
   margin-left: .5rem;
   position: relative;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 42px; height: 42px; border-radius: 999px;
-  border: 0; background: rgba(255,255,255,.2); cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, .2);
+  cursor: pointer;
   transition: background .2s ease, transform .06s ease;
-  svg { width: 22px; height: 22px; fill: currentColor; color: #fff; }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    color: #fff;
+  }
+
   .cart-count {
-    position: absolute; top: -3px; right: -3px;
-    min-width: 18px; height: 18px; padding: 0 4px;
-    border-radius: 999px; background: $primary-color; color: #fff;
-    font-size: .72rem; line-height: 18px; text-align: center; font-weight: 700;
-    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: $primary-color;
+    color: #fff;
+    font-size: .72rem;
+    line-height: 18px;
+    text-align: center;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
   }
 }
-#main-header.scrolled .cart-btn { background: #fff; svg { color: #333; } }
 
-.shop-hero {
-  min-height: 44vh; display: grid; place-items: center; text-align: center;
-  background: linear-gradient(180deg, rgba(0,112,243,.08), transparent);
-  .lead { max-width: 60ch; margin: .75rem auto 1.25rem; color: #444; }
+#main-header.scrolled .cart-btn {
+  background: #fff;
+
+  svg {
+    color: #333;
+  }
 }
 
-.shop-section { background: #fff; padding-top: 2rem; }
+.shop-hero {
+  min-height: 44vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(0, 112, 243, .08), transparent);
+
+  .lead {
+    max-width: 60ch;
+    margin: .75rem auto 1.25rem;
+    color: #444;
+  }
+}
+
+.shop-section {
+  background: #fff;
+  padding-top: 2rem;
+}
 
 .shop-grid {
-  display: grid; gap: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
   grid-template-columns: repeat(3, 1fr);
-  @media (max-width: $bp-lg) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: $bp-sm) { grid-template-columns: 1fr; }
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .product-card {
-  background: #fff; border-radius: 12px; overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0,0,0,.06); display: flex; flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+  display: flex;
+  flex-direction: column;
   transition: transform .25s ease, box-shadow .25s ease;
-  &:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.1); }
 
-  .p-img { aspect-ratio: 4/3; background: #f6f7f9; display: block; overflow: hidden; }
-  .p-img img { width: 100%; height: 100%; object-fit: cover; }
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .1);
+  }
 
-  .p-body { padding: 1rem 1rem 1.25rem; display: grid; gap: .5rem; }
-  .p-title { font-size: 1.1rem; margin: 0; color: #222; }
-  .p-desc  { color: #555; font-size: .95rem; }
-  .p-meta  { display: flex; align-items: center; justify-content: space-between; margin-top: .25rem; }
-  .p-price { font-weight: 700; color: $primary-color; }
-  .p-actions { display: flex; gap: .5rem; }
-  .btn--small { padding: .6rem .9rem; border-radius: 10px; }
+  .p-img {
+    aspect-ratio: 4/3;
+    background: #f6f7f9;
+    display: block;
+    overflow: hidden;
+  }
+
+  .p-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .p-body {
+    padding: 1rem 1rem 1.25rem;
+    display: grid;
+    gap: .5rem;
+  }
+
+  .p-title {
+    font-size: 1.1rem;
+    margin: 0;
+    color: #222;
+  }
+
+  .p-desc {
+    color: #555;
+    font-size: .95rem;
+  }
+
+  .p-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: .25rem;
+  }
+
+  .p-price {
+    font-weight: 700;
+    color: $primary-color;
+  }
+
+  .p-actions {
+    display: flex;
+    gap: .5rem;
+  }
+
+  .btn--small {
+    padding: .6rem .9rem;
+    border-radius: 10px;
+  }
 }
 
-/* Szuflada koszyka */
+/* EN: Cart drawer overlay.
+   PL: Tło dla wysuwanego koszyka. */
 .cart-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,.35);
-  opacity: 0; visibility: hidden; transition: opacity .25s ease;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease;
   z-index: 998;
 }
-.cart-overlay.active { opacity: 1; visibility: visible; }
 
+.cart-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* EN: Sliding cart drawer from the right.
+   PL: Wysuwana szuflada koszyka z prawej. */
 .cart-drawer {
-  position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%);
-  background: #fff; box-shadow: -12px 0 24px rgba(0,0,0,.16);
-  transform: translateX(100%); transition: transform .28s ease;
-  z-index: 999; display: grid; grid-template-rows: auto 1fr auto;
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  background: #fff;
+  box-shadow: -12px 0 24px rgba(0, 0, 0, .16);
+  transform: translateX(100%);
+  transition: transform .28s ease;
+  z-index: 999;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
 }
-.cart-drawer.active { transform: translateX(0); }
 
-.cart-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1rem; border-bottom: 1px solid #eee; }
-.cart-header h2 { margin: 0; font-size: 1.25rem; }
-.cart-close { font-size: 1.6rem; background: transparent; border: 0; cursor: pointer; line-height: 1; padding: .25rem .4rem; }
+.cart-drawer.active {
+  transform: translateX(0);
+}
 
-.cart-items { padding: 1rem; overflow: auto; display: grid; gap: .75rem; }
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cart-close {
+  font-size: 1.6rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  line-height: 1;
+  padding: .25rem .4rem;
+}
+
+.cart-items {
+  padding: 1rem;
+  overflow: auto;
+  display: grid;
+  gap: .75rem;
+}
+
 .cart-item {
-  display: grid; grid-template-columns: 64px 1fr auto; gap: .75rem; align-items: center;
-  border: 1px solid #eee; border-radius: 10px; padding: .5rem;
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: .75rem;
+  align-items: center;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: .5rem;
 }
-.cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
-.cart-item h4 { margin: 0 0 .25rem; font-size: 1rem; }
-.cart-item .price { color: $primary-color; font-weight: 700; }
-.qty {
-  display: inline-flex; align-items: center; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;
-}
-.qty button { width: 32px; height: 32px; border: 0; background: #f5f5f5; cursor: pointer; }
-.qty input  { width: 40px; text-align: center; border: 0; outline: none; }
 
-.cart-footer { border-top: 1px solid #eee; padding: 1rem; }
-.cart-summary { display: flex; align-items: center; justify-content: space-between; font-size: 1.05rem; margin-bottom: .75rem; }
-.cart-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.cart-note { margin-top: .5rem; font-size: .85rem; color: #666; }
+.cart-item img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-item h4 {
+  margin: 0 0 .25rem;
+  font-size: 1rem;
+}
+
+.cart-item .price {
+  color: $primary-color;
+  font-weight: 700;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qty button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.qty input {
+  width: 40px;
+  text-align: center;
+  border: 0;
+  outline: none;
+}
+
+.cart-footer {
+  border-top: 1px solid #eee;
+  padding: 1rem;
+}
+
+.cart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.05rem;
+  margin-bottom: .75rem;
+}
+
+.cart-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+
+.cart-note {
+  margin-top: .5rem;
+  font-size: .85rem;
+  color: #666;
+}
 
 /* =========================================================
-   POLITYKA PRYWATNOŚCI (bez spisu treści)
+   PRIVACY POLICY — Polityka prywatności
+   EN: Simple hero and single-column legal content.
+   PL: Prosty hero i jednokolumnowa treść prawnicza.
    ========================================================= */
 .legal-hero {
   background: url("../images/hero.png") center / cover no-repeat;
-  position: relative; color: #fff; min-height: 42vh;
-  display: flex; align-items: center;
-  .legal-hero__overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  position: relative;
+  color: #fff;
+  min-height: 42vh;
+  display: flex;
+  align-items: center;
+
+  .legal-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+  }
+
   .legal-hero__inner {
-    position: relative; z-index: 1; text-align: left; padding: 4rem 1rem;
-    h1 { font-size: clamp(2rem, 3vw, 3rem); margin: 0 0 .75rem; }
-    .lead { font-size: 1.125rem; margin: 0 0 .75rem; max-width: 60ch; }
-    .legal-hero__meta { opacity: .9; font-size: .95rem; }
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    padding: 4rem 1rem;
+
+    h1 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin: 0 0 .75rem;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      margin: 0 0 .75rem;
+      max-width: 60ch;
+    }
+
+    .legal-hero__meta {
+      opacity: .9;
+      font-size: .95rem;
+    }
   }
 }
 
 .legal-content {
-  background: #fff; padding: 3rem 1rem;
+  background: #fff;
+  padding: 3rem 1rem;
+
   .legal-article {
-    background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.06);
-    max-width: min(880px, 100%); margin: 0 auto; padding: clamp(1rem, 2vw, 2rem);
-    h2 { margin-top: 1.25rem; margin-bottom: .5rem; font-size: clamp(1.25rem, 1.8vw, 1.5rem); color: #222; }
-    p, li { color: #333; line-height: 1.7; }
-    ul, ol { padding-left: 1.1rem; }
-    a { color: $primary-color; }
-    .back-link { margin-top: 2rem; }
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+    max-width: min(880px, 100%);
+    margin: 0 auto;
+    padding: clamp(1rem, 2vw, 2rem);
+
+    h2 {
+      margin-top: 1.25rem;
+      margin-bottom: .5rem;
+      font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+      color: #222;
+    }
+
+    p,
+    li {
+      color: #333;
+      line-height: 1.7;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.1rem;
+    }
+
+    a {
+      color: $primary-color;
+    }
+
+    .back-link {
+      margin-top: 2rem;
+    }
   }
 }
