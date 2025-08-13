@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lingwistyczna Przygoda</title>
+  <meta name="description" content="Korepetycje i ebooki z języka angielskiego. Lekcje indywidualne, kurs ósmoklasisty, SensoGimnastyka Mózgu i terapia ręki." />
+
+  <!-- Preload hero dla szybszego LCP -->
+  <link rel="preload" as="image" href="images/hero.png" />
+
+  <!-- Open Graph (podstawowe) -->
+  <meta property="og:title" content="Lingwistyczna Przygoda" />
+  <meta property="og:description" content="Korepetycje i ebooki z języka angielskiego. Lekcje indywidualne, kurs ósmoklasisty, SensoGimnastyka Mózgu i terapia ręki." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero.png" />
+  <meta name="theme-color" content="#0070f3" />
+
+  <!-- Favicon (podmień plik, jeśli masz własny) -->
+  <link rel="icon" href="images/logo.png" type="image/png" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Skip link -->
+  <a class="skip-link" href="#content">Przejdź do treści</a>
+
+  <!-- HEADER / NAV -->
+  <header id="main-header" role="banner">
+    <div class="container">
+      <a href="#hero" class="logo-link">
+        <img src="images/logo.png" alt="Lingwistyczna Przygoda – logo" class="logo" />
+      </a>
+
+      <!-- Burger (a11y) -->
+      <button
+        class="burger"
+        id="burger"
+        type="button"
+        aria-label="Otwórz menu"
+        aria-controls="main-nav"
+        aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Główna nawigacja -->
+      <nav id="main-nav" aria-label="Główna nawigacja">
+        <ul>
+          <li><a href="#o-mnie">O mnie</a></li>
+          <li><a href="#oferta">Oferta</a></li>
+          <li><a href="#cennik">Cennik</a></li>
+          <li><a href="sklep.html">Sklep</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="https://app.totedi.com/login" class="nav-cta" target="_blank" rel="noopener noreferrer">Dziennik</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="content" role="main">
+    <!-- HERO -->
+    <section id="hero" aria-label="Sekcja powitalna">
+      <div class="hero-inner">
+        <h1>Lingwistyczna Przygoda</h1>
+        <p>Korepetycje i ebooki z języka angielskiego w lekkiej, przyjaznej formie.</p>
+        <a href="#oferta" class="cta-button" aria-label="Przejdź do sekcji Oferta">Oferta</a>
+      </div>
+    </section>
+
+    <!-- O MNIE -->
+    <section id="o-mnie" class="about-section">
+      <div class="container">
+        <h2 class="section-title">O mnie</h2>
+        <div class="about-wrapper">
+          <div class="about-image">
+            <img src="images/teacher.jpg" alt="Karolina Koryszko" loading="lazy">
+          </div>
+          <div class="about-text">
+            <p>Nazywam się Karolina Koryszko i od wielu lat pasjonuję się nauczaniem języka angielskiego dzieci i młodzieży.</p>
+            <p>Jako lektorka języka angielskiego, trenerka rozwoju poznawczego oraz terapeutka terapii ręki, łączę swoje różnorodne kwalifikacje, aby jak najlepiej wspierać proces nauki. Jestem absolwentką filologii angielskiej Uniwersytetu Warszawskiego, a moją misją zawodową jest pomaganie uczniom w rozwijaniu ich umiejętności językowych na każdym poziomie zaawansowania. Od samego początku kariery tworzyłam zajęcia dostosowane do indywidualnych potrzeb i celów moich uczniów.</p>
+            <p>Moje podejście do nauczania łączy solidną wiedzę językową z nowoczesnymi metodami, które wspierają pracę mózgu. Jako certyfikowana trenerka SensoGimnastyki Mózgu i terapeutka terapii ręki, wykorzystuję techniki, które stymulują koncentrację, rozwój manualny oraz wspomagają proces uczenia się – zarówno u dzieci, jak i dorosłych.</p>
+            <p>Zapraszam na zajęcia, podczas których połączymy skuteczną naukę z przyjemnością odkrywania języka angielskiego w nowej, dynamicznej formie.</p>
+            <a href="#kontakt" class="cta-button">Napisz do mnie</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section id="oferta" class="oferta-section">
+      <div class="container">
+        <h2 class="section-title">Oferta</h2>
+        <div class="oferta-grid">
+          
+          <!-- Lekcje indywidualne -->
+          <article class="oferta-card" id="oferta-lekcje">
+            <div class="card-image">
+              <img src="images/indywidualne-lekcje.png" alt="Lekcje indywidualne" loading="lazy">
+              <a href="oferta-lekcje.html" class="card-action" aria-label="Szczegóły: Lekcje indywidualne">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="card-content">
+              <h3>Lekcje indywidualne</h3>
+              <p class="lead">Mów po angielsku pewnie i bez stresu!</p>
+              <p>Indywidualne lekcje angielskiego stacjonarnie i online – ucz się tak, jak lubisz i tam, gdzie chcesz. Pełne dopasowanie do Twoich celów, przyjemna nauka i zero nudy!</p>
+            </div>
+          </article>
+
+          <!-- Ósmoklasista -->
+          <article class="oferta-card" id="oferta-osmoklasista">
+            <div class="card-image">
+              <img src="images/e8.png" alt="Kurs do egzaminu ósmoklasisty" loading="lazy">
+              <a href="oferta-osmoklasista.html" class="card-action" aria-label="Szczegóły: Kurs do egzaminu ósmoklasisty">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="card-content">
+              <h3>Kurs do egzaminu ósmoklasisty</h3>
+              <p class="lead">Wejdź na egzamin ósmoklasisty z uśmiechem!</p>
+              <p>Kurs online z angielskiego to powtórka materiału, sprawdzone strategie i pełne wsparcie lektora.</p>
+            </div>
+          </article>
+
+          <!-- Senso -->
+          <article class="oferta-card" id="oferta-senso">
+            <div class="card-image">
+              <img src="images/sensogimnastyka-mozgu.png" alt="SensoGimnastyka Mózgu" loading="lazy">
+              <a href="oferta-senso.html" class="card-action" aria-label="Szczegóły: SensoGimnastyka Mózgu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="card-content">
+              <h3>SensoGimnastyka Mózgu</h3>
+              <p class="lead">Włącz super moce swojego mózgu!</p>
+              <p>Zajęcia ruchowo-edukacyjne, które rozwijają koncentrację, pamięć i kreatywność.</p>
+            </div>
+          </article>
+
+          <!-- Terapia ręki -->
+          <article class="oferta-card" id="oferta-terapia">
+            <div class="card-image">
+              <img src="images/terapia-reki.png" alt="Terapia ręki" loading="lazy">
+              <a href="oferta-terapia.html" class="card-action" aria-label="Szczegóły: Terapia ręki">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="card-content">
+              <h3>Terapia ręki</h3>
+              <p class="lead">Sprawne ręce – łatwiejsza nauka i więcej radości!</p>
+              <p>Trening i ćwiczenia rozwijające precyzję ruchów, wzmacniające dłonie i przygotowujące do pisania.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CENNIK -->
+    <section id="cennik" class="pricing-section">
+      <div class="container">
+        <h2 class="section-title">Cennik</h2>
+        <div class="pricing-grid">
+          <a id="cennik-lekcje-45" href="#oferta-lekcje" class="pricing-card" data-course="lekcje">
+            <h3>Lekcje indywidualne z języka angielskiego</h3>
+            <div class="pricing-info"><span class="time">45 min</span><span class="price">100 zł</span></div>
+          </a>
+          <a id="cennik-lekcje-60" href="#oferta-lekcje" class="pricing-card" data-course="lekcje">
+            <h3>Lekcje indywidualne z języka angielskiego</h3>
+            <div class="pricing-info"><span class="time">60 min</span><span class="price">120 zł</span></div>
+          </a>
+          <a id="cennik-senso-35" href="#oferta-senso" class="pricing-card" data-course="senso">
+            <h3>Sensogimnastyka Mózgu (4–5 lat)</h3>
+            <div class="pricing-info"><span class="time">35 min</span><span class="price">60 zł</span></div>
+          </a>
+          <a id="cennik-senso-45" href="#oferta-senso" class="pricing-card" data-course="senso">
+            <h3>Sensogimnastyka Mózgu (6–9 lat)</h3>
+            <div class="pricing-info"><span class="time">45 min</span><span class="price">70 zł</span></div>
+          </a>
+          <a id="cennik-senso-55" href="#oferta-senso" class="pricing-card" data-course="senso">
+            <h3>Sensogimnastyka Mózgu (10+ lat)</h3>
+            <div class="pricing-info"><span class="time">55 min</span><span class="price">80 zł</span></div>
+          </a>
+          <a id="cennik-terapia-diagnoza" href="#oferta-terapia" class="pricing-card" data-course="terapia">
+            <h3>Terapia ręki – diagnoza</h3>
+            <div class="pricing-info"><span class="time">90 min</span><span class="price">150 zł</span></div>
+          </a>
+          <a id="cennik-terapia-zajecia" href="#oferta-terapia" class="pricing-card" data-course="terapia">
+            <h3>Terapia ręki – zajęcia</h3>
+            <div class="pricing-info"><span class="time">45 min</span><span class="price">120 zł</span></div>
+          </a>
+          <a id="cennik-osm" href="#oferta-osmoklasista" class="pricing-card" data-course="osm">
+            <h3>Kurs przygotowujący do egzaminu ósmoklasisty</h3>
+            <div class="pricing-info"><span class="time">2 × 60 min</span><span class="price">2 925 zł</span></div>
+            <div class="pricing-instalments">9 rat × 325 zł</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="contact-section">
+      <div class="container">
+        <h2 class="section-title">Kontakt</h2>
+        <div class="contact-grid">
+          <div class="contact-info card">
+            <h3>Napisz lub zadzwoń</h3>
+            <p class="lead">Masz pytania? Chętnie pomogę dobrać najlepszą formę zajęć.</p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M22 16.92v2a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07
+                             19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.92 4.18
+                             2 2 0 0 1 4.86 2h2a2 2 0 0 1 2 1.72c.12.86.33 1.7.62 2.5
+                             a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.58
+                             a2 2 0 0 1 2.11-.45c.8.29 1.64.5 2.5.62A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <span class="label">Telefon:</span>
+                <a href="tel:+48519434928">+48 519 434 928</a>
+              </li>
+              <li>
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M22 6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12
+                             a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6z"/>
+                    <path d="M22 6l-10 7L2 6"/>
+                  </svg>
+                </span>
+                <span class="label">E-mail:</span>
+                <a href="mailto:lingwistyczna.przygoda@gmail.com">lingwistyczna.przygoda@gmail.com</a>
+              </li>
+              <li>
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 22s7-5.33 7-12a7 7 0 1 0-14 0c0 6.67 7 12 7 12z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <span class="label">Lokalizacja:</span>
+                <span>Długa Kościelna</span>
+              </li>
+            </ul>
+
+            <div class="socials">
+              <a href="https://www.facebook.com/profile.php?id=100077435147365" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+              <a href="https://www.instagram.com/lingwistyczna_przygoda/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+            </div>
+          </div>
+
+          <div class="contact-form card">
+            <form id="contactForm" action="/api/contact.js" method="post" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="name">Imię*</label>
+                  <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error" />
+                  <p class="input-error" id="name-error" role="alert" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <label for="email">E-mail*</label>
+                  <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error" />
+                  <p class="input-error" id="email-error" role="alert" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="topic">Temat</label>
+                <input type="text" id="topic" name="topic" autocomplete="subject" aria-describedby="topic-error" />
+                <p class="input-error" id="topic-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="message">Wiadomość*</label>
+                <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+                <p class="input-error" id="message-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- honeypot -->
+              <input type="text" name="_hp" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
+
+              <label class="consent">
+                <input type="checkbox" id="consent" name="consent" required />
+                Wyrażam zgodę na kontakt zgodnie z
+                <a href="polityka.html" target="_blank" rel="noopener">Polityką prywatności</a>.
+              </label>
+
+              <button type="submit" class="btn" disabled>Wyślij</button>
+              <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo-wrap">
+            <img src="images/logo.png" alt="Lingwistyczna Przygoda – logo" class="footer-logo" />
+          </a>
+          <p class="tagline">Korepetycje i materiały do nauki języka angielskiego.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Nawigacja w stopce">
+          <ul>
+            <li><a href="#o-mnie">O mnie</a></li>
+            <li><a href="#oferta">Oferta</a></li>
+            <li><a href="#cennik">Cennik</a></li>
+            <li><a href="sklep.html">Sklep</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+            <li><a href="polityka.html">Polityka prywatności</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <p><strong>Kontakt</strong></p>
+          <p><a href="tel:+48519434928">+48 519 434 928</a></p>
+          <p><a href="mailto:lingwistyczna.przygoda@gmail.com">lingwistyczna.przygoda@gmail.com</a></p>
+          <p>Długa Kościelna</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Lingwistyczna Przygoda. Wszelkie prawa zastrzeżone.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

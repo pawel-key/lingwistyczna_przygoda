@@ -1,0 +1,13 @@
+/* reset.scss */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+  background-color: #fff;
+  color: #333;
+}/*# sourceMappingURL=reset.css.map */

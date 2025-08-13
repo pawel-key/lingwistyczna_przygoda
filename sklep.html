@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sklep – Lingwistyczna Przygoda</title>
+  <meta name="description" content="E-booki i materiały do nauki języka angielskiego. Kup wygodnie online – prosto i bez rejestracji." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#shop">Przejdź do treści</a>
+
+  <!-- Nagłówek taki sam jak na stronach oferty -->
+  <header id="main-header" role="banner">
+    <div class="container">
+      <a href="index.html#hero" class="logo-link">
+        <img src="images/logo.png" alt="Lingwistyczna Przygoda – logo" class="logo" />
+      </a>
+
+      <button class="burger" id="burger" type="button" aria-label="Otwórz menu"
+              aria-controls="main-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" aria-label="Główna nawigacja">
+        <ul>
+          <li><a href="index.html#o-mnie">O mnie</a></li>
+          <li><a href="index.html#oferta">Oferta</a></li>
+          <li><a href="index.html#cennik">Cennik</a></li>
+          <li><a href="sklep.html" aria-current="page">Sklep</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+          <li><a href="https://app.totedi.com/login" class="nav-cta" target="_blank" rel="noopener">Dziennik</a></li>
+        </ul>
+      </nav>
+
+      <!-- Przycisk koszyka -->
+      <button class="cart-btn" id="cartBtn" aria-label="Otwórz koszyk" aria-controls="cartDrawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="shop" role="main">
+    <!-- HERO SKLEPU -->
+    <section class="shop-hero">
+      <div class="container">
+        <h1>Sklep</h1>
+        <p class="lead">E-booki, karty pracy i gotowe pakiety ćwiczeń. Kupujesz – dostajesz link do pobrania na e-mail.</p>
+        <a href="#produkty" class="btn">Przejdź do produktów</a>
+      </div>
+    </section>
+
+    <!-- LISTA PRODUKTÓW -->
+    <section id="produkty" class="shop-section">
+      <div class="container">
+        <h2 class="section-title">Produkty</h2>
+
+        <!-- Siatka wypełni JS na podstawie stałej PRODUCTS -->
+        <div id="shopGrid" class="shop-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- KOSZYK (szuflada) -->
+  <div id="cartOverlay" class="cart-overlay" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer"
+       role="dialog" aria-modal="true"
+       aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
+  <header class="cart-header">
+    <h2 id="cartTitle">Koszyk</h2>
+      <button class="cart-close" id="cartClose" aria-label="Zamknij koszyk">×</button>
+    </header>
+
+    <div id="cartItems" class="cart-items" aria-live="polite"></div>
+
+    <footer class="cart-footer">
+      <div class="cart-summary">
+        <span>Suma:</span>
+        <strong><span id="cartTotal">0</span> zł</strong>
+      </div>
+      <div class="cart-actions">
+        <button id="checkoutBtn" class="btn">Zamów przez e-mail</button>
+        <button id="clearBtn" class="btn btn-secondary">Wyczyść koszyk</button>
+      </div>
+      <p class="cart-note">Na razie zamówienia są składane przez wiadomość e-mail. Po kliknięciu otworzy się Twój klient poczty z podsumowaniem.</p>
+    </footer>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html#hero" class="footer-logo-wrap">
+            <img src="images/logo.png" alt="Lingwistyczna Przygoda – logo" class="footer-logo" />
+          </a>
+          <p class="tagline">Korepetycje i materiały do nauki języka angielskiego.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Nawigacja w stopce">
+          <ul>
+            <li><a href="index.html#o-mnie">O mnie</a></li>
+            <li><a href="index.html#oferta">Oferta</a></li>
+            <li><a href="index.html#cennik">Cennik</a></li>
+            <li><a href="sklep.html" aria-current="page">Sklep</a></li>
+            <li><a href="index.html#kontakt">Kontakt</a></li>
+            <li><a href="polityka.html">Polityka prywatności</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <p><strong>Kontakt</strong></p>
+          <p><a href="tel:+48518434928">+48 519 434 928</a></p>
+          <p><a href="mailto:lingwistyczna.przygoda@gmail.com">lingwistyczna.przygoda@gmail.com</a></p>
+          <p>Warszawa</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Lingwistyczna Przygoda. Wszelkie prawa zastrzeżone.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

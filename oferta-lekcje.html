@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lekcje indywidualne – Lingwistyczna Przygoda</title>
+  <meta name="description" content="Lekcje indywidualne z języka angielskiego – dopasowane do Twoich celów, stacjonarnie i online." />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Preload hero tła dla lepszego LCP -->
+  <link rel="preload" as="image" href="images/indywidualne-lekcje.png" />
+
+  <!-- Favicon (opcjonalnie podmień na swój plik) -->
+  <link rel="icon" href="images/logo.png" type="image/png" />
+</head>
+<body>
+  <!-- Skip link -->
+  <a class="skip-link" href="#course">Przejdź do treści</a>
+
+  <!-- HEADER / NAV (wersja z linkami kierującymi do strony głównej) -->
+  <header id="main-header" role="banner">
+    <div class="container">
+      <a href="index.html#hero" class="logo-link">
+        <img src="images/logo.png" alt="Lingwistyczna Przygoda – logo" class="logo" />
+      </a>
+
+      <button
+        class="burger"
+        id="burger"
+        type="button"
+        aria-label="Otwórz menu"
+        aria-controls="main-nav"
+        aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" aria-label="Główna nawigacja">
+        <ul>
+          <li><a href="index.html#o-mnie">O mnie</a></li>
+          <li><a href="index.html#oferta">Oferta</a></li>
+          <li><a href="index.html#cennik">Cennik</a></li>
+          <li><a href="sklep.html">Sklep</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+          <li><a href="https://app.totedi.com/login" class="nav-cta" target="_blank" rel="noopener noreferrer">Dziennik</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="course" role="main">
+    <!-- HERO PODSTRONY -->
+    <section class="course-hero" style="background-image:url('images/indywidualne-lekcje.png')">
+      <div class="course-hero__overlay"></div>
+      <div class="container course-hero__inner">
+        <h1>Lekcje indywidualne</h1>
+        <p class="lead">Mów po angielsku pewnie i bez stresu – w tempie i formie dopasowanej do Ciebie.</p>
+        <div class="hero-cta">
+          <a href="index.html#cennik" class="btn">Zobacz ceny</a>
+          <a href="index.html#kontakt" class="btn btn-secondary">Zapisz się</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TREŚĆ PODSTRONY -->
+    <section class="course-content">
+      <div class="container">
+        <div class="course-grid">
+          <article class="course-main card">
+            <h2>Opis kursu</h2>
+            <p>Indywidualne lekcje w trybie stacjonarnym lub online. Program i tempo dobieram do Twoich celów: swobodnej komunikacji, przygotowania do egzaminu, pracy za granicą, rozmowy rekrutacyjnej czy podniesienia kwalifikacji zawodowych.</p>
+
+            <h3>Co zyskasz</h3>
+            <ul class="checklist">
+              <li>Pewność w mówieniu i realne przełamanie bariery</li>
+              <li>Indywidualny plan nauki i jasne kamienie milowe</li>
+              <li>Materiały dobrane do Twojej branży/celów (wideo, case studies, konwersacje)</li>
+              <li>Regularny feedback i monitoring postępów (krótkie podsumowania po zajęciach)</li>
+            </ul>
+
+            <h3>Jak to działa?</h3>
+            <ol>
+              <li>Krótkie spotkanie wstępne – poznajemy się i ustalamy cele.</li>
+              <li>Diagnoza poziomu + plan nauki na najbliższe tygodnie.</li>
+              <li>Start zajęć w ustalonym trybie (stacjonarnie / online).</li>
+            </ol>
+          </article>
+
+          <aside class="course-side card">
+            <h3>Szybkie informacje</h3>
+            <ul class="meta">
+              <li><strong>Tryb:</strong> stacjonarnie / online</li>
+              <li><strong>Poziom:</strong> A1–C1</li>
+              <li><strong>Dla kogo:</strong> młodzież i dorośli</li>
+              <li><strong>Czas trwania:</strong> 45 lub 60 min</li>
+            </ul>
+            <div class="side-cta">
+              <a href="index.html#kontakt" class="btn">Zadaj pytanie</a>
+              <a href="index.html#cennik" class="btn btn-secondary">Cennik</a>
+            </div>
+          </aside>
+        </div>
+
+        <p class="back-link">
+          <a href="index.html#oferta" aria-label="Powrót do listy ofert">← Wróć do oferty</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html#hero" class="footer-logo-wrap">
+            <img src="images/logo.png" alt="Lingwistyczna Przygoda – logo" class="footer-logo" />
+          </a>
+          <p class="tagline">Korepetycje i materiały do nauki języka angielskiego.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Nawigacja w stopce">
+          <ul>
+            <li><a href="index.html#o-mnie">O mnie</a></li>
+            <li><a href="index.html#oferta">Oferta</a></li>
+            <li><a href="index.html#cennik">Cennik</a></li>
+            <li><a href="sklep.html">Sklep</a></li>
+            <li><a href="index.html#kontakt">Kontakt</a></li>
+            <li><a href="polityka.html">Polityka prywatności</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <p><strong>Kontakt</strong></p>
+          <p><a href="tel:+48519434928">+48 519 434 928</a></p>
+          <p><a href="mailto:lingwistyczna.przygoda@gmail.com">lingwistyczna.przygoda@gmail.com</a></p>
+          <p>Długa Kościelna</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Lingwistyczna Przygoda. Wszelkie prawa zastrzeżone.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
