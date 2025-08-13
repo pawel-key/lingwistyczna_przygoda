@@ -128,8 +128,8 @@
 
 /* =========================================================
    SMOOTH SCROLL + OFFSET + FLASH OFERTY
-   EN: Smooth anchor scroll with header offset; flash offer cards on arrival
-   PL: Płynne przewijanie z offsetem pod header; „mrugnięcie” kart oferty
+   EN: Smooth anchor scroll within SAME page only (no load jump)
+   PL: Płynne przewijanie TYLKO w obrębie tej samej strony (bez skoku po load)
    ========================================================= */
 (function () {
   const header = document.getElementById('main-header');
@@ -137,52 +137,49 @@
   const getOffset = () => (header ? header.offsetHeight + 20 : 0);
 
   const smoothScrollTo = (targetEl) => {
-    const y = targetEl.getBoundingClientRect().top + window.pageYOffset - getOffset();
+    const y = Math.max(
+      0,
+      targetEl.getBoundingClientRect().top + window.pageYOffset - getOffset()
+    );
     window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
-  // Krótkie podświetlenie karty oferty (animacja w CSS)
+  // EN: Subtle highlight for .oferta-card after in-page nav
+  // PL: Delikatne podświetlenie .oferta-card po nawigacji w obrębie strony
   const flashOfferCard = (id) => {
     if (!id || !id.startsWith('oferta-')) return;
     const card = document.getElementById(id);
     if (!card) return;
-    card.classList.remove('flash'); // restart
+    card.classList.remove('flash');
     requestAnimationFrame(() => {
       card.classList.add('flash');
       setTimeout(() => card.classList.remove('flash'), 900);
     });
   };
 
+  // EN: Intercept anchors pointing to IDs on THIS page only.
+  // PL: Przechwytuj odnośniki do ID TYLKO na tej stronie.
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
 
-    const hash = link.getAttribute('href');
-    if (!hash || hash === '#') return;
-
-    const id = hash.slice(1);
+    const id = link.getAttribute('href').slice(1);
     const target = document.getElementById(id);
     if (!target) return;
 
     e.preventDefault();
     smoothScrollTo(target);
-    history.pushState(null, '', hash);
+    history.pushState(null, '', `#${id}`);
     flashOfferCard(id);
   });
 
-  // Wejście na stronę z hashem
-  window.addEventListener('load', () => {
-    if (!location.hash) return;
-    const id = location.hash.slice(1);
-    const target = document.getElementById(id);
-    if (!target) return;
-    setTimeout(() => {
-      smoothScrollTo(target);
-      flashOfferCard(id);
-    }, 0);
-  });
+  // EN: No scroll-on-load with initial hash — lets the browser do a single jump,
+  //     which avoids the visible "double move" when coming from subpages.
+  // PL: NIE przewijamy na window.load przy początkowym hash — przeglądarka
+  //     zrobi jeden skok, więc znika widoczny „dwuskok” z podstron.
 
-  // Zmiana hasha przy wstecz/dalej
+  // EN: Still handle manual hash changes (back/forward).
+  // PL: Obsłuż zmiany hasha (wstecz/dalej).
   window.addEventListener('hashchange', () => {
     const id = location.hash.replace('#', '');
     if (!id) return;
@@ -193,6 +190,7 @@
     }
   });
 })();
+
 
 /* =========================================================
    (USUNIĘTO) CENNIK → podświetlanie kafelka
